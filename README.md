@@ -39,10 +39,10 @@ Every dot is one board of the certificate. The layout:
 
 | | |
 |---|---|
-| situations (board, hold piece, pieces left in the bag) | 792,901 |
-| distinct boards | 182,188 |
+| situations (board, hold piece, pieces left in the bag) | 777,994 |
+| distinct boards | 181,347 |
 | opening positions before the stack is clean | 29 |
-| file size | 1,164,930 bytes |
+| file size | 1,148,336 bytes |
 | tallest stack | 12 rows |
 
 This is the smallest region I have found so far, not a proven minimum. `logs/` records how it shrank:
@@ -65,8 +65,8 @@ needs only `g++` (C++17). It builds and runs two independent checkers:
 Expected output:
 
 ```
-certificate: 792901 situations on 182188 boards, 29 opening positions, 1164930 bytes
-region: 792901 situations checked against 2365775 deals, 0 failures, tallest stack 12
+certificate: 777994 situations on 181347 boards, 29 opening positions, 1148336 bytes
+region: 777994 situations checked against 2326386 deals, 0 failures, tallest stack 12
 opening: 29 positions and 42 starting deals checked, 0 failures
 VERIFIED: from the empty board, every line clear is a Tetris, forever, for every 7-bag order
 ```
@@ -119,7 +119,7 @@ piece that scores the Tetris. Boards in W have no holes, so 9 heights describe t
 | Start again from the full table and delete the fullest boards first (whole floors on the CPU, then the GPU in the same order) | `src/peel.cpp`, `src/gpu_minimize.cu` with `ORDER=floor` | 178,152 boards, 939,224 situations |
 | Exact solver (CP-SAT) on bands of floors: free every winning situation on the band, keep the rest fixed, take the proven smallest fill | `src/gfp_on.cpp`, `small/lns_helper.cpp`, `small/lns.py` | 178,395 boards, 835,097 situations (3-floor bands), then 178,411 boards, 818,172 (6-floor bands) |
 | Exact smallest closed sub-region of that result | `small/region_graph.cpp`, `small/minregion.py`, `small/keep2w.py` | 178,411 boards, 817,464 situations |
-| Second fullest-first GPU run (other seed), union of both board sets, exact band solver on the union (in progress) | same tools | 182,188 boards, 792,901 situations |
+| Second fullest-first GPU run (other seed), union of both board sets, exact band solver on the union, then exact pruning | same tools | 181,347 boards, 777,994 situations |
 | Write the compact file | `src/encode.cpp` | 1.2 MB |
 
 `make regen` reruns the CPU pipeline from nothing (about 25 minutes on 16+ cores, 5 GB of RAM).

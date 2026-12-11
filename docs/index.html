@@ -140,6 +140,98 @@ code{font-family:var(--mono);font-size:13px}
     </ol>
     <p class="muted" style="font-size:13px">The proof covers the placement puzzle only: unlimited thinking time and no gravity pressure. The list is not known to be the smallest possible.</p>
   </section>
+  <section class="card" id="history">
+    <div>
+      <h2>How the list shrank</h2>
+      <p class="muted">Every strategy the search has produced, by the time its file was written. The line is the smallest one found so far; each point on it is accepted by the checker except where the table says otherwise. Smaller is better on both charts.</p>
+    </div>
+    <div class="hlegend"><span><i style="background:#35a0e0"></i>smallest so far</span><span><i class="ring"></i>other attempts</span></div>
+    <div class="hwrap" id="hwrap"><div class="htip" id="htip" hidden></div></div>
+    <p class="muted" style="font-size:13px">Not drawn: one attempt that grew the list outward from the start reached 24,988,529 situations and was dropped. The full table of winning situations, where every search starts, has 1,753,092,046.</p>
+    <details><summary>Show the numbers as a table</summary><div style="overflow-x:auto"><table class="htable" id="htable"></table></div></details>
+  </section>
+<style>
+.hlegend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.hlegend span{display:flex;align-items:center;gap:7px}
+.hlegend i{display:inline-block;width:14px;height:3px}
+.hlegend i.ring{width:9px;height:9px;border:2px solid #d98324;border-radius:50%}
+.hwrap{position:relative;display:flex;flex-direction:column;gap:14px}
+.hwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.hwrap text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.hwrap text.ttl{fill:var(--ink);font-size:13px}
+.hwrap text.val{fill:var(--ink)}
+.htip{position:absolute;z-index:2;pointer-events:none;background:var(--bg);border:2px solid var(--line);padding:8px 10px;font-size:12px;line-height:1.5;max-width:260px}
+.htip b{font-weight:600;color:var(--ink)}
+.htable{border-collapse:collapse;font-size:12px;width:100%}
+.htable th,.htable td{text-align:left;padding:4px 10px 4px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.htable td.n,.htable th.n{text-align:right;font-variant-numeric:tabular-nums}
+.htable td.w{white-space:normal;min-width:220px}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+</style>
+<script>
+(function(){
+"use strict";
+// time (local, US Eastern), situations, file bytes (null = never encoded), what was tried, on the "smallest so far" line?
+const H=[
+["2026-12-10T21:28",3845373,4866271,"CPU: close the region from the entry states",1],
+["2026-12-10T21:50",3488041,4303635,"CPU: delete boards and re-solve",1],
+["2026-12-10T21:51",3436578,4246051,"CPU: close again, preferring states in use",1],
+["2026-12-10T21:56",2603176,3242453,"GPU: first rounds of board deletion",1],
+["2026-12-10T22:13",2092917,2578324,"GPU: hundreds of replicas deleting boards",1],
+["2026-12-10T22:19",2049026,2515693,"GPU: no single board removable",1],
+["2026-12-10T22:59",2019725,2486392,"GPU: delete single situations (first published certificate)",1],
+["2026-12-11T03:11",2002265,null,"Exact solver inside that region: proven smallest inside it, not adopted",0],
+["2026-12-11T05:12",1874867,2341534,"Exact solver on bands of floors, pass 1",1],
+["2026-12-11T05:33",1831841,2298508,"Exact solver on bands of floors, pass 2",1],
+["2026-12-11T06:28",1791473,2258140,"Exact solver on bands of floors, pass 3",1],
+["2026-12-11T08:35",1776189,2242856,"Exact solver, further bands",1],
+["2026-12-11T08:58",1754658,2243325,"Bands on a wider set of boards",1],
+["2026-12-11T09:07",1753148,2241794,"Exact steps on random groups of boards",1],
+["2026-12-11T12:26",939224,1303239,"Restart from the full table, deleting the fullest boards first (GPU)",1],
+["2026-12-11T12:40",835097,1199597,"Exact solver, 3-floor bands",1],
+["2026-12-11T15:41",817464,1181998,"Exact solver, 6-floor bands, then exact pruning",1],
+["2026-12-11T16:44",987638,1363568,"Second GPU run with another seed, on its own",0],
+["2026-12-11T16:45",816629,1181153,"Exact solver, 4-floor bands",1],
+["2026-12-11T18:11",792901,1164930,"Both GPU board sets combined, exact bands (part way)",1],
+["2026-12-11T18:18",777994,1148336,"Combined pass finished, then exact pruning",1]
+].map(r=>({t:new Date(r[0]+":00-05:00").getTime(),iso:r[0],s:r[1],b:r[2],what:r[3],best:!!r[4]}));
+const NS="http://www.w3.org/2000/svg",f=n=>n.toLocaleString("en-US"),wrap=document.getElementById("hwrap"),tip=document.getElementById("htip");
+const el=(p,n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e};
+const when=r=>r.iso.slice(5,10).replace("-","/")+" "+r.iso.slice(11);
+const C1="#35a0e0",C2="#d98324",HOUR=3600e3,T0=new Date("2026-12-10T20:00:00-05:00").getTime(),T1=new Date("2026-12-11T20:00:00-05:00").getTime();
+const panels=[{key:"s",title:"Situations on the list",max:4e6,step:1e6},{key:"b",title:"Certificate file size, bytes",max:5e6,step:1e6}];
+function draw(){
+  wrap.querySelectorAll("svg").forEach(s=>s.remove());
+  const W=Math.max(320,wrap.clientWidth),Hh=210,L=44,R=74,T=26,B=38,x=t=>L+(t-T0)/(T1-T0)*(W-L-R);
+  for(const p of panels){
+    const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+Hh);svg.setAttribute("role","img");svg.setAttribute("aria-label",p.title+" over time; the numbers are in the table below");wrap.insertBefore(svg,tip);
+    const y=v=>T+(1-v/p.max)*(Hh-T-B),pts=H.filter(r=>r[p.key]!=null),best=pts.filter(r=>r.best);
+    el(svg,"text",{x:0,y:13,class:"ttl"},p.title);
+    for(let v=0;v<=p.max;v+=p.step){el(svg,"line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:"#3a3a66","stroke-width":v?0.6:1,"stroke-opacity":v?0.55:1});el(svg,"text",{x:L-8,y:y(v)+4,"text-anchor":"end"},v?v/1e6+"M":"0")}
+    for(let t=T0;t<=T1;t+=4*HOUR){const d=new Date(t+(-5)*HOUR),hh=d.getUTCHours();el(svg,"line",{x1:x(t),x2:x(t),y1:Hh-B,y2:Hh-B+4,stroke:"#3a3a66"});el(svg,"text",{x:x(t),y:Hh-B+17,"text-anchor":"middle"},String(hh).padStart(2,"0")+":00");if(t===T0||hh===0)el(svg,"text",{x:x(t),y:Hh-B+32,"text-anchor":"middle"},"Dec "+d.getUTCDate())}
+    let dpath="";best.forEach((r,i)=>{dpath+=i?"H"+x(r.t).toFixed(1)+"V"+y(r[p.key]).toFixed(1):"M"+x(r.t).toFixed(1)+","+y(r[p.key]).toFixed(1)});
+    el(svg,"path",{d:dpath,fill:"none",stroke:C1,"stroke-width":2,"stroke-linejoin":"miter"});
+    const marks=pts.map(r=>r.best?el(svg,"circle",{cx:x(r.t),cy:y(r[p.key]),r:4,fill:C1,stroke:"#14142a","stroke-width":2}):el(svg,"circle",{cx:x(r.t),cy:y(r[p.key]),r:4.5,fill:"#14142a",stroke:C2,"stroke-width":2}));
+    const a=best[0],z=best[best.length-1];
+    el(svg,"text",{x:x(a.t)+9,y:y(a[p.key])-8,class:"val"},f(a[p.key]));
+    el(svg,"text",{x:x(z.t)+9,y:y(z[p.key])+4,class:"val"},f(z[p.key]));
+    const cross=el(svg,"line",{y1:T,y2:Hh-B,stroke:"#a6a9c8","stroke-width":1,"stroke-dasharray":"3 3",visibility:"hidden"});
+    const hit=el(svg,"rect",{x:L,y:T,width:W-L-R,height:Hh-T-B,fill:"transparent"});
+    const show=ev=>{const bb=svg.getBoundingClientRect(),mx=(ev.clientX-bb.left)*W/bb.width,my=(ev.clientY-bb.top)*Hh/bb.height;let k=0,bd=1e18;pts.forEach((r,i)=>{const d=Math.hypot(x(r.t)-mx,(y(r[p.key])-my)*0.6);if(d<bd){bd=d;k=i}});const r=pts[k];
+      marks.forEach((m,i)=>m.setAttribute("r",i===k?6.5:(pts[i].best?4:4.5)));cross.setAttribute("x1",x(r.t));cross.setAttribute("x2",x(r.t));cross.setAttribute("visibility","visible");
+      tip.innerHTML="";const l1=document.createElement("b");l1.textContent=when(r);tip.appendChild(l1);[r.what,f(r.s)+" situations",r.b!=null?f(r.b)+" bytes":"never written as a file",r.best?"smallest so far":"other attempt"].forEach(s=>{const d=document.createElement("div");d.textContent=s;tip.appendChild(d)});
+      tip.hidden=false;const wb=wrap.getBoundingClientRect(),px=bb.left-wb.left+x(r.t)*bb.width/W,py=bb.top-wb.top+y(r[p.key])*bb.height/Hh;const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(wb.width-tw,px+(px+tw+16>wb.width?-tw-12:12)))+"px";tip.style.top=Math.max(0,py-tip.offsetHeight-10)+"px"};
+    hit.addEventListener("pointermove",show);hit.addEventListener("pointerdown",show);
+    hit.addEventListener("pointerleave",()=>{tip.hidden=true;cross.setAttribute("visibility","hidden");marks.forEach((m,i)=>m.setAttribute("r",pts[i].best?4:4.5))});
+  }
+}
+const tb=document.getElementById("htable"),row=(cells,tag,cls)=>{const tr=document.createElement("tr");cells.forEach((c,i)=>{const td=document.createElement(tag);td.textContent=c;if(cls[i])td.className=cls[i];tr.appendChild(td)});tb.appendChild(tr)};
+row(["Time (US Eastern)","Situations","File bytes","What was tried","On the line"],"th",["","n","n","",""]);
+H.forEach(r=>row([when(r),f(r.s),r.b!=null?f(r.b):"n/a",r.what,r.best?"yes":"no"],"td",["","n","n","w",""]));
+row(["12/11 04:47","24,988,529","n/a","Grow the list outward from the start with look-ahead (dropped, not drawn)","no"],"td",["","n","n","w",""]);
+draw();let w0=wrap.clientWidth;new ResizeObserver(()=>{if(Math.abs(wrap.clientWidth-w0)>4){w0=wrap.clientWidth;tip.hidden=true;draw()}}).observe(wrap);
+})();
+</script>
 </main>
 <script>
 "use strict";

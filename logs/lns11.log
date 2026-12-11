@@ -1,0 +1,8 @@
+helper ready: universe 15206081 situations on 292396 boards; current 777994 on 181347
+floors 17 19   free   250653 clauses   718350  part   18208 ->   18197 (OPTIMAL)  total 777983 on 181363 boards  5s
+floors 16 18   free   543274 clauses  1671433  part   42349 ->   42316 (OPTIMAL)  total 777950 on 181359 boards  12s
+floors 15 17   free   895078 clauses  2949992  part   69388 ->   69297 (OPTIMAL)  total 777859 on 181362 boards  22s
+floors 14 16   free  1158466 clauses  3940868  part   87491 ->   87377 (OPTIMAL)  total 777745 on 181359 boards  28s
+floors 13 15   free  1308280 clauses  4449364  part   92579 ->   92499 (OPTIMAL)  total 777665 on 181364 boards  26s
+floors 12 14   free  1578971 clauses  5247567  part   98154 ->   98067 (OPTIMAL)  total 777578 on 181364 boards  38s
+floors 11 13   free  2253785 clauses  7138600  part  126664 ->  126440 (OPTIMAL)  total 777354 on 181394 boards  59s
