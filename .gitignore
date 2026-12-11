@@ -3,3 +3,7 @@ tables/*.bin
 tables/*.w
 __pycache__/
 *.pyc
+small/graphs/
+tables/*.alive
+tables/*.graph
+tables/*.npy

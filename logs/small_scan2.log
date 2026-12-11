@@ -1,0 +1,354 @@
+w=5 pieces=IO cap=8 holes<=0: STRATEGY EXISTS  reachable 5676, winning from start 4019 states on 655 boards, quick strategy 61 states, counting bound 15
+w=5 pieces=IS cap=8 holes<=0: NO STRATEGY  (42 reachable states, 85 boards, 0 winning but not from the start)
+w=5 pieces=IZ cap=8 holes<=0: NO STRATEGY  (42 reachable states, 85 boards, 0 winning but not from the start)
+w=5 pieces=IS cap=8 holes<=1: NO STRATEGY  (1559 reachable states, 1122 boards, 0 winning but not from the start)
+w=5 pieces=IZ cap=8 holes<=1: NO STRATEGY  (1559 reachable states, 1122 boards, 0 winning but not from the start)
+w=5 pieces=IO cap=8 holes<=1: STRATEGY EXISTS  reachable 8398, winning from start 5747 states on 941 boards, quick strategy 61 states, counting bound 15
+w=5 pieces=IS cap=8 holes<=2: NO STRATEGY  (4824 reachable states, 2627 boards, 0 winning but not from the start)
+w=5 pieces=IZ cap=8 holes<=2: NO STRATEGY  (4824 reachable states, 2627 boards, 0 winning but not from the start)
+w=5 pieces=IO cap=8 holes<=2: STRATEGY EXISTS  reachable 21428, winning from start 10034 states on 1836 boards, quick strategy 61 states, counting bound 15
+w=5 pieces=IT cap=8 holes<=0: STRATEGY EXISTS  reachable 25028, winning from start 14603 states on 2641 boards, quick strategy 103 states, counting bound 15
+w=5 pieces=IJ cap=8 holes<=0: STRATEGY EXISTS  reachable 24974, winning from start 16103 states on 2743 boards, quick strategy 141 states, counting bound 15
+w=5 pieces=IOT cap=8 holes<=0: NO STRATEGY  (17253 reachable states, 4235 boards, 0 winning but not from the start)
+w=5 pieces=IL cap=8 holes<=0: STRATEGY EXISTS  reachable 24974, winning from start 16103 states on 2743 boards, quick strategy 174 states, counting bound 15
+w=5 pieces=IOS cap=8 holes<=0: NO STRATEGY  (264 reachable states, 496 boards, 0 winning but not from the start)
+w=5 pieces=IOS cap=8 holes<=1: NO STRATEGY  (5698 reachable states, 3226 boards, 0 winning but not from the start)
+w=5 pieces=IOZ cap=8 holes<=0: NO STRATEGY  (264 reachable states, 496 boards, 0 winning but not from the start)
+w=5 pieces=IOZ cap=8 holes<=1: NO STRATEGY  (5698 reachable states, 3226 boards, 0 winning but not from the start)
+w=5 pieces=IOS cap=8 holes<=2: NO STRATEGY  (23607 reachable states, 10276 boards, 0 winning but not from the start)
+w=5 pieces=IOZ cap=8 holes<=2: NO STRATEGY  (23607 reachable states, 10276 boards, 0 winning but not from the start)
+w=5 pieces=IL cap=8 holes<=1: STRATEGY EXISTS  reachable 104546, winning from start 34951 states on 6328 boards, quick strategy 50 states, counting bound 15
+w=5 pieces=IOJ cap=8 holes<=0: STRATEGY EXISTS  reachable 55686, winning from start 13182 states on 1739 boards, quick strategy 894 states, counting bound 35
+w=5 pieces=IJ cap=8 holes<=1: STRATEGY EXISTS  reachable 104546, winning from start 34951 states on 6328 boards, quick strategy 299 states, counting bound 15
+w=5 pieces=IOL cap=8 holes<=0: STRATEGY EXISTS  reachable 55686, winning from start 13182 states on 1739 boards, quick strategy 720 states, counting bound 35
+w=5 pieces=IT cap=8 holes<=1: STRATEGY EXISTS  reachable 167448, winning from start 51940 states on 9897 boards, quick strategy 116 states, counting bound 15
+w=5 pieces=ITS cap=8 holes<=0: STRATEGY EXISTS  reachable 58768, winning from start 10040 states on 1599 boards, quick strategy 1717 states, counting bound 35
+w=5 pieces=IOT cap=8 holes<=1: NO STRATEGY  (196859 reachable states, 33708 boards, 0 winning but not from the start)
+w=5 pieces=IOJ cap=8 holes<=1: STRATEGY EXISTS  reachable 253188, winning from start 23657 states on 3653 boards, quick strategy 2133 states, counting bound 35
+w=5 pieces=IOL cap=8 holes<=1: STRATEGY EXISTS  reachable 253188, winning from start 23657 states on 3653 boards, quick strategy 1653 states, counting bound 35
+w=5 pieces=ITZ cap=8 holes<=0: STRATEGY EXISTS  reachable 58768, winning from start 10040 states on 1599 boards, quick strategy 1466 states, counting bound 35
+w=5 pieces=IL cap=8 holes<=2: STRATEGY EXISTS  reachable 403808, winning from start 83779 states on 17017 boards, quick strategy 47 states, counting bound 15
+w=5 pieces=IJ cap=8 holes<=2: STRATEGY EXISTS  reachable 403808, winning from start 83779 states on 17017 boards, quick strategy 366 states, counting bound 15
+w=5 pieces=ITJ cap=8 holes<=0: NO STRATEGY  (54173 reachable states, 5844 boards, 0 winning but not from the start)
+w=5 pieces=ITS cap=8 holes<=1: STRATEGY EXISTS  reachable 412029, winning from start 16335 states on 3097 boards, quick strategy 2434 states, counting bound 35
+w=5 pieces=ITL cap=8 holes<=0: NO STRATEGY  (54173 reachable states, 5844 boards, 0 winning but not from the start)
+w=5 pieces=IT cap=8 holes<=2: STRATEGY EXISTS  reachable 656882, winning from start 68522 states on 15317 boards, quick strategy 276 states, counting bound 15
+w=5 pieces=ITZ cap=8 holes<=1: STRATEGY EXISTS  reachable 412029, winning from start 16335 states on 3097 boards, quick strategy 2681 states, counting bound 35
+w=5 pieces=ISZ cap=8 holes<=0: NO STRATEGY  (25 reachable states, 33 boards, 0 winning but not from the start)
+w=5 pieces=ISZ cap=8 holes<=1: NO STRATEGY  (2005 reachable states, 1818 boards, 0 winning but not from the start)
+w=5 pieces=ISZ cap=8 holes<=2: NO STRATEGY  (8089 reachable states, 6123 boards, 0 winning but not from the start)
+w=5 pieces=ISJ cap=8 holes<=0: NO STRATEGY  (27804 reachable states, 3679 boards, 0 winning but not from the start)
+w=5 pieces=ISJ cap=8 holes<=1: NO STRATEGY  (207190 reachable states, 21566 boards, 0 winning but not from the start)
+w=5 pieces=ITJ cap=8 holes<=1: NO STRATEGY  (622544 reachable states, 48716 boards, 0 winning but not from the start)
+w=5 pieces=ISL cap=8 holes<=0: NO STRATEGY  (16647 reachable states, 3186 boards, 0 winning but not from the start)
+w=5 pieces=ISL cap=8 holes<=1: NO STRATEGY  (168445 reachable states, 21424 boards, 0 winning but not from the start)
+w=5 pieces=ITL cap=8 holes<=1: NO STRATEGY  (622544 reachable states, 48716 boards, 0 winning but not from the start)
+w=5 pieces=IZJ cap=8 holes<=0: NO STRATEGY  (16647 reachable states, 3186 boards, 0 winning but not from the start)
+w=5 pieces=IOJ cap=8 holes<=2: STRATEGY EXISTS  reachable 1098317, winning from start 32947 states on 6184 boards, quick strategy 2698 states, counting bound 35
+w=5 pieces=IOL cap=8 holes<=2: STRATEGY EXISTS  reachable 1098317, winning from start 32947 states on 6184 boards, quick strategy 2299 states, counting bound 35
+w=5 pieces=IZJ cap=8 holes<=1: NO STRATEGY  (168445 reachable states, 21424 boards, 0 winning but not from the start)
+w=5 pieces=IZL cap=8 holes<=0: NO STRATEGY  (27804 reachable states, 3679 boards, 0 winning but not from the start)
+w=5 pieces=IZL cap=8 holes<=1: NO STRATEGY  (207190 reachable states, 21566 boards, 0 winning but not from the start)
+w=5 pieces=IJL cap=8 holes<=0: STRATEGY EXISTS  reachable 31676, winning from start 9290 states on 1807 boards, quick strategy 822 states, counting bound 35
+w=5 pieces=IJL cap=8 holes<=1: STRATEGY EXISTS  reachable 184636, winning from start 18437 states on 4050 boards, quick strategy 1476 states, counting bound 35
+w=5 pieces=ISJ cap=8 holes<=2: NO STRATEGY  (967233 reachable states, 95252 boards, 0 winning but not from the start)
+w=5 pieces=IOTS cap=8 holes<=0: NO STRATEGY  (2241 reachable states, 1857 boards, 0 winning but not from the start)
+w=5 pieces=IOT cap=8 holes<=2: NO STRATEGY  (1496648 reachable states, 172756 boards, 0 winning but not from the start)
+w=5 pieces=IOTS cap=8 holes<=1: NO STRATEGY  (126987 reachable states, 27591 boards, 0 winning but not from the start)
+w=5 pieces=IOTZ cap=8 holes<=0: NO STRATEGY  (2241 reachable states, 1857 boards, 0 winning but not from the start)
+w=5 pieces=IOTZ cap=8 holes<=1: NO STRATEGY  (126987 reachable states, 27591 boards, 0 winning but not from the start)
+w=5 pieces=ISL cap=8 holes<=2: NO STRATEGY  (1015879 reachable states, 107331 boards, 0 winning but not from the start)
+w=5 pieces=IOTJ cap=8 holes<=0: NO STRATEGY  (103888 reachable states, 5802 boards, 0 winning but not from the start)
+w=5 pieces=IZL cap=8 holes<=2: NO STRATEGY  (967233 reachable states, 95252 boards, 0 winning but not from the start)
+w=5 pieces=IZJ cap=8 holes<=2: NO STRATEGY  (1015879 reachable states, 107331 boards, 0 winning but not from the start)
+w=5 pieces=ITS cap=8 holes<=2: STRATEGY EXISTS  reachable 1943291, winning from start 17184 states on 3366 boards, quick strategy 2562 states, counting bound 35
+w=5 pieces=IOTL cap=8 holes<=0: NO STRATEGY  (103888 reachable states, 5802 boards, 0 winning but not from the start)
+w=5 pieces=ITZ cap=8 holes<=2: STRATEGY EXISTS  reachable 1943291, winning from start 17184 states on 3366 boards, quick strategy 2789 states, counting bound 35
+w=5 pieces=IOSZ cap=8 holes<=0: NO STRATEGY  (127 reachable states, 169 boards, 0 winning but not from the start)
+w=5 pieces=IOSZ cap=8 holes<=1: NO STRATEGY  (4631 reachable states, 4127 boards, 0 winning but not from the start)
+w=5 pieces=IOSZ cap=8 holes<=2: NO STRATEGY  (22019 reachable states, 15969 boards, 0 winning but not from the start)
+w=5 pieces=IOSJ cap=8 holes<=0: NO STRATEGY  (54107 reachable states, 3554 boards, 0 winning but not from the start)
+w=5 pieces=IJL cap=8 holes<=2: STRATEGY EXISTS  reachable 957437, winning from start 24340 states on 6126 boards, quick strategy 1943 states, counting bound 35
+w=5 pieces=IOSJ cap=8 holes<=1: NO STRATEGY  (431325 reachable states, 23137 boards, 0 winning but not from the start)
+w=5 pieces=IOSL cap=8 holes<=0: NO STRATEGY  (11360 reachable states, 2590 boards, 0 winning but not from the start)
+w=5 pieces=IOSL cap=8 holes<=1: NO STRATEGY  (289639 reachable states, 21745 boards, 0 winning but not from the start)
+w=5 pieces=IOTJ cap=8 holes<=1: NO STRATEGY  (1291539 reachable states, 55454 boards, 0 winning but not from the start)
+w=5 pieces=IOZJ cap=8 holes<=0: NO STRATEGY  (11360 reachable states, 2590 boards, 0 winning but not from the start)
+w=5 pieces=IOTL cap=8 holes<=1: NO STRATEGY  (1291539 reachable states, 55454 boards, 0 winning but not from the start)
+w=5 pieces=IOZJ cap=8 holes<=1: NO STRATEGY  (289639 reachable states, 21745 boards, 0 winning but not from the start)
+w=5 pieces=IOZL cap=8 holes<=0: NO STRATEGY  (54107 reachable states, 3554 boards, 0 winning but not from the start)
+w=5 pieces=IOZL cap=8 holes<=1: NO STRATEGY  (431325 reachable states, 23137 boards, 0 winning but not from the start)
+w=5 pieces=ITJ cap=8 holes<=2: STRATEGY EXISTS  reachable 3623470, winning from start 6503 states on 2063 boards, quick strategy 1147 states, counting bound 35
+w=5 pieces=IOJL cap=8 holes<=0: NO STRATEGY  (72021 reachable states, 3689 boards, 0 winning but not from the start)
+w=5 pieces=ITL cap=8 holes<=2: STRATEGY EXISTS  reachable 3623470, winning from start 6503 states on 2063 boards, quick strategy 996 states, counting bound 35
+w=5 pieces=IOJL cap=8 holes<=1: NO STRATEGY  (408253 reachable states, 23211 boards, 0 winning but not from the start)
+w=5 pieces=ITSZ cap=8 holes<=0: NO STRATEGY  (119385 reachable states, 4332 boards, 0 winning but not from the start)
+w=5 pieces=IOSJ cap=8 holes<=2: NO STRATEGY  (2317659 reachable states, 111987 boards, 0 winning but not from the start)
+w=5 pieces=IOSL cap=8 holes<=2: NO STRATEGY  (2079416 reachable states, 119304 boards, 0 winning but not from the start)
+w=5 pieces=ITSJ cap=8 holes<=0: NO STRATEGY  (107025 reachable states, 5858 boards, 0 winning but not from the start)
+w=5 pieces=ITSZ cap=8 holes<=1: NO STRATEGY  (888184 reachable states, 35608 boards, 0 winning but not from the start)
+w=5 pieces=IOZJ cap=8 holes<=2: NO STRATEGY  (2079416 reachable states, 119304 boards, 0 winning but not from the start)
+w=5 pieces=ITSL cap=8 holes<=0: NO STRATEGY  (81165 reachable states, 5616 boards, 0 winning but not from the start)
+w=5 pieces=IOZL cap=8 holes<=2: NO STRATEGY  (2317659 reachable states, 111987 boards, 0 winning but not from the start)
+w=5 pieces=IOTS cap=8 holes<=2: NO STRATEGY  (4484597 reachable states, 229431 boards, 0 winning but not from the start)
+w=5 pieces=ITSJ cap=8 holes<=1: NO STRATEGY  (1318861 reachable states, 54343 boards, 0 winning but not from the start)
+w=5 pieces=ITZJ cap=8 holes<=0: NO STRATEGY  (81165 reachable states, 5616 boards, 0 winning but not from the start)
+w=5 pieces=IOTZ cap=8 holes<=2: NO STRATEGY  (4484597 reachable states, 229431 boards, 0 winning but not from the start)
+w=5 pieces=ITZL cap=8 holes<=0: NO STRATEGY  (107025 reachable states, 5858 boards, 0 winning but not from the start)
+w=5 pieces=IOJL cap=8 holes<=2: NO STRATEGY  (2165997 reachable states, 122941 boards, 0 winning but not from the start)
+w=5 pieces=ITSL cap=8 holes<=1: NO STRATEGY  (1186691 reachable states, 54535 boards, 0 winning but not from the start)
+w=5 pieces=ITJL cap=8 holes<=0: NO STRATEGY  (118380 reachable states, 6106 boards, 0 winning but not from the start)
+w=5 pieces=ITZJ cap=8 holes<=1: NO STRATEGY  (1186691 reachable states, 54535 boards, 0 winning but not from the start)
+w=5 pieces=ITZL cap=8 holes<=1: NO STRATEGY  (1318861 reachable states, 54343 boards, 0 winning but not from the start)
+w=5 pieces=ISZJ cap=8 holes<=0: NO STRATEGY  (37737 reachable states, 3500 boards, 0 winning but not from the start)
+w=5 pieces=ISZJ cap=8 holes<=1: NO STRATEGY  (369676 reachable states, 26412 boards, 0 winning but not from the start)
+w=5 pieces=ITJL cap=8 holes<=1: NO STRATEGY  (1695637 reachable states, 60044 boards, 0 winning but not from the start)
+w=5 pieces=ISZL cap=8 holes<=0: NO STRATEGY  (37737 reachable states, 3500 boards, 0 winning but not from the start)
+w=5 pieces=ISZL cap=8 holes<=1: NO STRATEGY  (369676 reachable states, 26412 boards, 0 winning but not from the start)
+w=5 pieces=ITSZ cap=8 holes<=2: NO STRATEGY  (4679965 reachable states, 188678 boards, 0 winning but not from the start)
+w=5 pieces=ISJL cap=8 holes<=0: NO STRATEGY  (45352 reachable states, 3866 boards, 0 winning but not from the start)
+w=5 pieces=ISJL cap=8 holes<=1: NO STRATEGY  (371766 reachable states, 27223 boards, 0 winning but not from the start)
+w=5 pieces=ISZJ cap=8 holes<=2: NO STRATEGY  (2094335 reachable states, 127539 boards, 0 winning but not from the start)
+w=5 pieces=IZJL cap=8 holes<=0: NO STRATEGY  (45352 reachable states, 3866 boards, 0 winning but not from the start)
+w=5 pieces=IOTJ cap=8 holes<=2: NO STRATEGY  (8358025 reachable states, 314230 boards, 0 winning but not from the start)
+w=5 pieces=IZJL cap=8 holes<=1: NO STRATEGY  (371766 reachable states, 27223 boards, 0 winning but not from the start)
+w=5 pieces=IOTSZ cap=8 holes<=0: NO STRATEGY  (2312 reachable states, 1733 boards, 0 winning but not from the start)
+w=5 pieces=IOTSZ cap=8 holes<=1: NO STRATEGY  (60512 reachable states, 23230 boards, 0 winning but not from the start)
+w=5 pieces=IOTL cap=8 holes<=2: NO STRATEGY  (8358025 reachable states, 314230 boards, 0 winning but not from the start)
+w=5 pieces=IOTSJ cap=8 holes<=0: NO STRATEGY  (28154 reachable states, 4417 boards, 0 winning but not from the start)
+w=5 pieces=ISZL cap=8 holes<=2: NO STRATEGY  (2094335 reachable states, 127539 boards, 0 winning but not from the start)
+w=5 pieces=IOTSJ cap=8 holes<=1: NO STRATEGY  (453146 reachable states, 53182 boards, 0 winning but not from the start)
+w=5 pieces=IOTSL cap=8 holes<=0: NO STRATEGY  (16586 reachable states, 3155 boards, 0 winning but not from the start)
+w=5 pieces=IOTSL cap=8 holes<=1: NO STRATEGY  (298639 reachable states, 44963 boards, 0 winning but not from the start)
+w=5 pieces=ISJL cap=8 holes<=2: NO STRATEGY  (2189139 reachable states, 148109 boards, 0 winning but not from the start)
+w=5 pieces=IOTZJ cap=8 holes<=0: NO STRATEGY  (16586 reachable states, 3155 boards, 0 winning but not from the start)
+w=5 pieces=IOTZJ cap=8 holes<=1: NO STRATEGY  (298639 reachable states, 44963 boards, 0 winning but not from the start)
+w=5 pieces=IZJL cap=8 holes<=2: NO STRATEGY  (2189139 reachable states, 148109 boards, 0 winning but not from the start)
+w=5 pieces=IOTZL cap=8 holes<=0: NO STRATEGY  (28154 reachable states, 4417 boards, 0 winning but not from the start)
+w=5 pieces=IOTSZ cap=8 holes<=2: NO STRATEGY  (2011629 reachable states, 234033 boards, 0 winning but not from the start)
+w=5 pieces=IOTZL cap=8 holes<=1: NO STRATEGY  (453146 reachable states, 53182 boards, 0 winning but not from the start)
+w=5 pieces=IOTJL cap=8 holes<=0: NO STRATEGY  (44012 reachable states, 5092 boards, 0 winning but not from the start)
+w=5 pieces=ITSJ cap=8 holes<=2: NO STRATEGY  (8371575 reachable states, 307682 boards, 0 winning but not from the start)
+w=5 pieces=IOTJL cap=8 holes<=1: NO STRATEGY  (670287 reachable states, 58333 boards, 0 winning but not from the start)
+w=5 pieces=IOSZJ cap=8 holes<=0: NO STRATEGY  (6587 reachable states, 2024 boards, 0 winning but not from the start)
+w=5 pieces=IOSZJ cap=8 holes<=1: NO STRATEGY  (80436 reachable states, 18785 boards, 0 winning but not from the start)
+w=5 pieces=IOSZJ cap=8 holes<=2: NO STRATEGY  (732673 reachable states, 111527 boards, 0 winning but not from the start)
+w=5 pieces=IOSZL cap=8 holes<=0: NO STRATEGY  (6587 reachable states, 2024 boards, 0 winning but not from the start)
+w=5 pieces=IOSZL cap=8 holes<=1: NO STRATEGY  (80436 reachable states, 18785 boards, 0 winning but not from the start)
+w=5 pieces=ITSL cap=8 holes<=2: NO STRATEGY  (8737158 reachable states, 317009 boards, 0 winning but not from the start)
+w=5 pieces=IOSJL cap=8 holes<=0: NO STRATEGY  (15783 reachable states, 3253 boards, 0 winning but not from the start)
+w=5 pieces=ITZJ cap=8 holes<=2: NO STRATEGY  (8737158 reachable states, 317009 boards, 0 winning but not from the start)
+w=5 pieces=ITZL cap=8 holes<=2: NO STRATEGY  (8371575 reachable states, 307682 boards, 0 winning but not from the start)
+w=5 pieces=IOZJL cap=8 holes<=0: NO STRATEGY  (15783 reachable states, 3253 boards, 0 winning but not from the start)
+w=5 pieces=IOSJL cap=8 holes<=1: NO STRATEGY  (138946 reachable states, 23739 boards, 0 winning but not from the start)
+w=5 pieces=IOZJL cap=8 holes<=1: NO STRATEGY  (138946 reachable states, 23739 boards, 0 winning but not from the start)
+w=5 pieces=ITSZJ cap=8 holes<=0: NO STRATEGY  (32435 reachable states, 4619 boards, 0 winning but not from the start)
+w=5 pieces=IOTSJ cap=8 holes<=2: NO STRATEGY  (3828322 reachable states, 335513 boards, 0 winning but not from the start)
+w=5 pieces=ITSZJ cap=8 holes<=1: NO STRATEGY  (477918 reachable states, 51017 boards, 0 winning but not from the start)
+w=5 pieces=ITSZL cap=8 holes<=0: NO STRATEGY  (32435 reachable states, 4619 boards, 0 winning but not from the start)
+w=5 pieces=IOTSL cap=8 holes<=2: NO STRATEGY  (3792497 reachable states, 337825 boards, 0 winning but not from the start)
+w=5 pieces=IOSZL cap=8 holes<=2: NO STRATEGY  (732673 reachable states, 111527 boards, 0 winning but not from the start)
+w=5 pieces=ITSJL cap=8 holes<=0: NO STRATEGY  (41017 reachable states, 5282 boards, 0 winning but not from the start)
+w=5 pieces=ITSZL cap=8 holes<=1: NO STRATEGY  (477918 reachable states, 51017 boards, 0 winning but not from the start)
+w=5 pieces=IOSJL cap=8 holes<=2: NO STRATEGY  (912697 reachable states, 140584 boards, 0 winning but not from the start)
+w=5 pieces=ITZJL cap=8 holes<=0: NO STRATEGY  (41017 reachable states, 5282 boards, 0 winning but not from the start)
+w=5 pieces=IOZJL cap=8 holes<=2: NO STRATEGY  (912697 reachable states, 140584 boards, 0 winning but not from the start)
+w=5 pieces=ITSJL cap=8 holes<=1: NO STRATEGY  (649741 reachable states, 60338 boards, 0 winning but not from the start)
+w=5 pieces=ISZJL cap=8 holes<=0: NO STRATEGY  (9932 reachable states, 2735 boards, 0 winning but not from the start)
+w=5 pieces=ISZJL cap=8 holes<=1: NO STRATEGY  (107872 reachable states, 24562 boards, 0 winning but not from the start)
+w=5 pieces=ITZJL cap=8 holes<=1: NO STRATEGY  (649741 reachable states, 60338 boards, 0 winning but not from the start)
+w=6 pieces=IO cap=8 holes<=0: STRATEGY EXISTS  reachable 16543, winning from start 11005 states on 3410 boards, quick strategy 99 states, counting bound 9
+w=6 pieces=IO cap=8 holes<=1: STRATEGY EXISTS  reachable 30821, winning from start 16785 states on 5630 boards, quick strategy 99 states, counting bound 9
+w=6 pieces=IO cap=8 holes<=2: STRATEGY EXISTS  reachable 88283, winning from start 38179 states on 13752 boards, quick strategy 99 states, counting bound 9
+w=6 pieces=IT cap=8 holes<=0: STRATEGY EXISTS  reachable 144628, winning from start 81460 states on 27797 boards, quick strategy 116 states, counting bound 9
+w=5 pieces=IOTZJ cap=8 holes<=2: NO STRATEGY  (3792497 reachable states, 337825 boards, 0 winning but not from the start)
+w=5 pieces=IOTZL cap=8 holes<=2: NO STRATEGY  (3828322 reachable states, 335513 boards, 0 winning but not from the start)
+w=6 pieces=IS cap=8 holes<=0: NO STRATEGY  (233 reachable states, 263 boards, 0 winning but not from the start)
+w=6 pieces=IS cap=8 holes<=1: NO STRATEGY  (7159 reachable states, 5489 boards, 0 winning but not from the start)
+w=6 pieces=IS cap=8 holes<=2: NO STRATEGY  (35590 reachable states, 20124 boards, 0 winning but not from the start)
+w=6 pieces=IZ cap=8 holes<=0: NO STRATEGY  (233 reachable states, 263 boards, 0 winning but not from the start)
+w=6 pieces=IZ cap=8 holes<=1: NO STRATEGY  (7159 reachable states, 5489 boards, 0 winning but not from the start)
+w=6 pieces=IZ cap=8 holes<=2: NO STRATEGY  (35590 reachable states, 20124 boards, 0 winning but not from the start)
+w=6 pieces=IJ cap=8 holes<=0: STRATEGY EXISTS  reachable 128753, winning from start 79214 states on 25473 boards, quick strategy 47 states, counting bound 9
+w=5 pieces=ISZJL cap=8 holes<=2: NO STRATEGY  (740153 reachable states, 146244 boards, 0 winning but not from the start)
+w=6 pieces=IJ cap=8 holes<=1: STRATEGY EXISTS  reachable 764329, winning from start 217584 states on 76764 boards, quick strategy 152 states, counting bound 9
+w=6 pieces=IL cap=8 holes<=0: STRATEGY EXISTS  reachable 128753, winning from start 79214 states on 25473 boards, quick strategy 202 states, counting bound 9
+w=5 pieces=ITJL cap=8 holes<=2: NO STRATEGY  (11583087 reachable states, 358433 boards, 0 winning but not from the start)
+w=6 pieces=IT cap=8 holes<=1: STRATEGY EXISTS  reachable 1314706, winning from start 321455 states on 120404 boards, quick strategy 262 states, counting bound 9
+w=6 pieces=IOT cap=8 holes<=0: STRATEGY EXISTS  reachable 75573, winning from start 7233 states on 4122 boards, quick strategy 158 states, counting bound 14
+w=5 pieces=IOTJL cap=8 holes<=2: NO STRATEGY  (4979499 reachable states, 369198 boards, 0 winning but not from the start)
+w=5 pieces=ITSZJ cap=8 holes<=2: NO STRATEGY  (3530598 reachable states, 316105 boards, 0 winning but not from the start)
+w=6 pieces=IOS cap=8 holes<=0: NO STRATEGY  (1583 reachable states, 2493 boards, 184 winning but not from the start)
+w=6 pieces=IOS cap=8 holes<=1: STRATEGY EXISTS  reachable 35217, winning from start 1029 states on 537 boards, quick strategy 42 states, counting bound 14
+w=6 pieces=IL cap=8 holes<=1: STRATEGY EXISTS  reachable 764329, winning from start 217584 states on 76764 boards, quick strategy 651 states, counting bound 9
+w=6 pieces=IOZ cap=8 holes<=0: NO STRATEGY  (1583 reachable states, 2493 boards, 184 winning but not from the start)
+w=6 pieces=IOZ cap=8 holes<=1: STRATEGY EXISTS  reachable 35217, winning from start 1029 states on 537 boards, quick strategy 60 states, counting bound 14
+w=5 pieces=ITSZL cap=8 holes<=2: NO STRATEGY  (3530598 reachable states, 316105 boards, 0 winning but not from the start)
+w=6 pieces=IOS cap=8 holes<=2: STRATEGY EXISTS  reachable 145511, winning from start 1279 states on 657 boards, quick strategy 61 states, counting bound 14
+w=6 pieces=IOZ cap=8 holes<=2: STRATEGY EXISTS  reachable 145511, winning from start 1279 states on 657 boards, quick strategy 80 states, counting bound 14
+w=6 pieces=IOJ cap=8 holes<=0: STRATEGY EXISTS  reachable 88937, winning from start 27314 states on 10921 boards, quick strategy 400 states, counting bound 14
+w=6 pieces=IOL cap=8 holes<=0: STRATEGY EXISTS  reachable 88937, winning from start 27314 states on 10921 boards, quick strategy 244 states, counting bound 14
+w=6 pieces=IOT cap=8 holes<=1: STRATEGY EXISTS  reachable 952266, winning from start 33885 states on 18921 boards, quick strategy 378 states, counting bound 14
+w=6 pieces=IOJ cap=8 holes<=1: STRATEGY EXISTS  reachable 620197, winning from start 61750 states on 25596 boards, quick strategy 852 states, counting bound 14
+w=6 pieces=ITS cap=8 holes<=0: STRATEGY EXISTS  reachable 111220, winning from start 14835 states on 6620 boards, quick strategy 88 states, counting bound 14
+w=6 pieces=IOL cap=8 holes<=1: STRATEGY EXISTS  reachable 620197, winning from start 61750 states on 25596 boards, quick strategy 376 states, counting bound 14
+w=5 pieces=ITSJL cap=8 holes<=2: NO STRATEGY  (5000467 reachable states, 383820 boards, 0 winning but not from the start)
+w=6 pieces=ITZ cap=8 holes<=0: STRATEGY EXISTS  reachable 111220, winning from start 14835 states on 6620 boards, quick strategy 103 states, counting bound 14
+w=5 pieces=ITZJL cap=8 holes<=2: NO STRATEGY  (5000467 reachable states, 383820 boards, 0 winning but not from the start)
+w=6 pieces=ITS cap=8 holes<=1: STRATEGY EXISTS  reachable 1105987, winning from start 57027 states on 27005 boards, quick strategy 741 states, counting bound 14
+w=6 pieces=ITJ cap=8 holes<=0: STRATEGY EXISTS  reachable 160685, winning from start 23955 states on 11690 boards, quick strategy 638 states, counting bound 14
+w=6 pieces=IJ cap=8 holes<=2: STRATEGY EXISTS  reachable 3769102, winning from start 689780 states on 252160 boards, quick strategy 282 states, counting bound 9
+w=6 pieces=ITZ cap=8 holes<=1: STRATEGY EXISTS  reachable 1105987, winning from start 57027 states on 27005 boards, quick strategy 782 states, counting bound 14
+w=6 pieces=ITL cap=8 holes<=0: STRATEGY EXISTS  reachable 160685, winning from start 23955 states on 11690 boards, quick strategy 748 states, counting bound 14
+w=6 pieces=IL cap=8 holes<=2: STRATEGY EXISTS  reachable 3769102, winning from start 689780 states on 252160 boards, quick strategy 189 states, counting bound 9
+w=6 pieces=IOJ cap=8 holes<=2: STRATEGY EXISTS  reachable 3510107, winning from start 188273 states on 81971 boards, quick strategy 896 states, counting bound 14
+w=6 pieces=ISZ cap=8 holes<=0: NO STRATEGY  (79 reachable states, 172 boards, 0 winning but not from the start)
+w=6 pieces=ISZ cap=8 holes<=1: NO STRATEGY  (10951 reachable states, 11088 boards, 0 winning but not from the start)
+w=6 pieces=ISZ cap=8 holes<=2: NO STRATEGY  (68361 reachable states, 56116 boards, 0 winning but not from the start)
+w=6 pieces=ISJ cap=8 holes<=0: STRATEGY EXISTS  reachable 60012, winning from start 4187 states on 2258 boards, quick strategy 283 states, counting bound 14
+w=6 pieces=ITJ cap=8 holes<=1: STRATEGY EXISTS  reachable 1816200, winning from start 103161 states on 48266 boards, quick strategy 2278 states, counting bound 14
+w=6 pieces=IOL cap=8 holes<=2: STRATEGY EXISTS  reachable 3510107, winning from start 188273 states on 81971 boards, quick strategy 809 states, counting bound 14
+w=6 pieces=ISL cap=8 holes<=0: STRATEGY EXISTS  reachable 56854, winning from start 3420 states on 1873 boards, quick strategy 64 states, counting bound 14
+w=6 pieces=ISJ cap=8 holes<=1: STRATEGY EXISTS  reachable 565213, winning from start 17953 states on 9141 boards, quick strategy 342 states, counting bound 14
+w=6 pieces=ITL cap=8 holes<=1: STRATEGY EXISTS  reachable 1816200, winning from start 103161 states on 48266 boards, quick strategy 1091 states, counting bound 14
+w=6 pieces=IZJ cap=8 holes<=0: STRATEGY EXISTS  reachable 56854, winning from start 3420 states on 1873 boards, quick strategy 48 states, counting bound 14
+w=6 pieces=IT cap=8 holes<=2: STRATEGY EXISTS  reachable 6921900, winning from start 983612 states on 393157 boards, quick strategy 992 states, counting bound 9
+w=6 pieces=ISL cap=8 holes<=1: STRATEGY EXISTS  reachable 612567, winning from start 18044 states on 9622 boards, quick strategy 140 states, counting bound 14
+w=6 pieces=IZL cap=8 holes<=0: STRATEGY EXISTS  reachable 60012, winning from start 4187 states on 2258 boards, quick strategy 37 states, counting bound 14
+w=6 pieces=IZJ cap=8 holes<=1: STRATEGY EXISTS  reachable 612567, winning from start 18044 states on 9622 boards, quick strategy 168 states, counting bound 14
+w=6 pieces=IZL cap=8 holes<=1: STRATEGY EXISTS  reachable 565213, winning from start 17953 states on 9141 boards, quick strategy 141 states, counting bound 14
+w=6 pieces=IJL cap=8 holes<=0: STRATEGY EXISTS  reachable 114636, winning from start 29886 states on 10859 boards, quick strategy 264 states, counting bound 14
+w=6 pieces=IJL cap=8 holes<=1: STRATEGY EXISTS  reachable 932413, winning from start 66573 states on 26189 boards, quick strategy 223 states, counting bound 14
+w=6 pieces=IOT cap=8 holes<=2: STRATEGY EXISTS  reachable 6031614, winning from start 77615 states on 46261 boards, quick strategy 435 states, counting bound 14
+w=6 pieces=IOTS cap=8 holes<=0: NO STRATEGY  (610446 reachable states, 54452 boards, 0 winning but not from the start)
+w=6 pieces=ISJ cap=8 holes<=2: STRATEGY EXISTS  reachable 3195888, winning from start 40681 states on 21100 boards, quick strategy 358 states, counting bound 14
+w=6 pieces=ISL cap=8 holes<=2: STRATEGY EXISTS  reachable 3667505, winning from start 42826 states on 23035 boards, quick strategy 261 states, counting bound 14
+w=6 pieces=ITS cap=8 holes<=2: STRATEGY EXISTS  reachable 6960758, winning from start 143593 states on 68584 boards, quick strategy 1121 states, counting bound 14
+w=6 pieces=IZL cap=8 holes<=2: STRATEGY EXISTS  reachable 3195888, winning from start 40681 states on 21100 boards, quick strategy 246 states, counting bound 14
+w=6 pieces=IOTZ cap=8 holes<=0: NO STRATEGY  (610446 reachable states, 54452 boards, 0 winning but not from the start)
+w=6 pieces=IZJ cap=8 holes<=2: STRATEGY EXISTS  reachable 3667505, winning from start 42826 states on 23035 boards, quick strategy 192 states, counting bound 14
+w=6 pieces=IOTJ cap=8 holes<=0: NO STRATEGY  (965268 reachable states, 65210 boards, 31175 winning but not from the start)
+w=6 pieces=ITZ cap=8 holes<=2: STRATEGY EXISTS  reachable 6960758, winning from start 143593 states on 68584 boards, quick strategy 1614 states, counting bound 14
+w=6 pieces=IOTL cap=8 holes<=0: NO STRATEGY  (965268 reachable states, 65210 boards, 31175 winning but not from the start)
+w=6 pieces=IOTS cap=8 holes<=1: NO STRATEGY  (7407395 reachable states, 592251 boards, 0 winning but not from the start)
+w=6 pieces=IJL cap=8 holes<=2: STRATEGY EXISTS  reachable 5820820, winning from start 204203 states on 82961 boards, quick strategy 3297 states, counting bound 14
+w=6 pieces=IOSZ cap=8 holes<=0: NO STRATEGY  (366 reachable states, 780 boards, 0 winning but not from the start)
+w=6 pieces=IOSZ cap=8 holes<=1: NO STRATEGY  (30116 reachable states, 32072 boards, 0 winning but not from the start)
+w=6 pieces=IOSZ cap=8 holes<=2: NO STRATEGY  (226452 reachable states, 181183 boards, 0 winning but not from the start)
+w=6 pieces=IOSJ cap=8 holes<=0: NO STRATEGY  (422393 reachable states, 36974 boards, 0 winning but not from the start)
+w=6 pieces=IOTZ cap=8 holes<=1: NO STRATEGY  (7407395 reachable states, 592251 boards, 0 winning but not from the start)
+w=6 pieces=ITJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSL cap=8 holes<=0: NO STRATEGY  (409490 reachable states, 36336 boards, 0 winning but not from the start)
+w=6 pieces=IOSJ cap=8 holes<=1: NO STRATEGY  (4125512 reachable states, 309314 boards, 0 winning but not from the start)
+w=6 pieces=ITL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOZJ cap=8 holes<=0: NO STRATEGY  (409490 reachable states, 36336 boards, 0 winning but not from the start)
+w=6 pieces=IOTJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTS cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOZL cap=8 holes<=0: NO STRATEGY  (422393 reachable states, 36974 boards, 0 winning but not from the start)
+w=6 pieces=IOSL cap=8 holes<=1: NO STRATEGY  (4443576 reachable states, 320160 boards, 0 winning but not from the start)
+w=6 pieces=IOJL cap=8 holes<=0: STRATEGY EXISTS  reachable 357800, winning from start 42235 states on 9444 boards, quick strategy 2756 states, counting bound 45
+w=6 pieces=IOZJ cap=8 holes<=1: NO STRATEGY  (4443576 reachable states, 320160 boards, 0 winning but not from the start)
+w=6 pieces=IOTZ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZ cap=8 holes<=0: NO STRATEGY  (637575 reachable states, 46631 boards, 0 winning but not from the start)
+w=6 pieces=IOZL cap=8 holes<=1: NO STRATEGY  (4125512 reachable states, 309314 boards, 0 winning but not from the start)
+w=6 pieces=IOJL cap=8 holes<=1: STRATEGY EXISTS  reachable 3018945, winning from start 74420 states on 18745 boards, quick strategy 5096 states, counting bound 45
+w=6 pieces=ITSJ cap=8 holes<=0: NO STRATEGY  (903999 reachable states, 64431 boards, 0 winning but not from the start)
+w=6 pieces=IOSJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSL cap=8 holes<=0: NO STRATEGY  (927963 reachable states, 64385 boards, 0 winning but not from the start)
+w=6 pieces=ITSZ cap=8 holes<=1: NO STRATEGY  (7335435 reachable states, 518162 boards, 0 winning but not from the start)
+w=6 pieces=IOSL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITZJ cap=8 holes<=0: NO STRATEGY  (927963 reachable states, 64385 boards, 0 winning but not from the start)
+w=6 pieces=IOZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITZL cap=8 holes<=0: NO STRATEGY  (903999 reachable states, 64431 boards, 0 winning but not from the start)
+w=6 pieces=IOZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSJ cap=8 holes<=1: NO STRATEGY  (11925297 reachable states, 722712 boards, 0 winning but not from the start)
+w=6 pieces=IOJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITJL cap=8 holes<=0: STRATEGY EXISTS  reachable 1165288, winning from start 14379 states on 4415 boards, quick strategy 1875 states, counting bound 45
+w=6 pieces=ISZJ cap=8 holes<=0: NO STRATEGY  (324291 reachable states, 37930 boards, 0 winning but not from the start)
+w=6 pieces=ITSL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISZL cap=8 holes<=0: NO STRATEGY  (324291 reachable states, 37930 boards, 0 winning but not from the start)
+w=6 pieces=ISZJ cap=8 holes<=1: NO STRATEGY  (4018904 reachable states, 346048 boards, 0 winning but not from the start)
+w=6 pieces=ITZJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISJL cap=8 holes<=0: NO STRATEGY  (303641 reachable states, 39009 boards, 0 winning but not from the start)
+w=6 pieces=ITSL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISZL cap=8 holes<=1: NO STRATEGY  (4018904 reachable states, 346048 boards, 0 winning but not from the start)
+w=6 pieces=ITZL cap=8 holes<=1: NO STRATEGY  (11925297 reachable states, 722712 boards, 0 winning but not from the start)
+w=6 pieces=IZJL cap=8 holes<=0: NO STRATEGY  (303641 reachable states, 39009 boards, 0 winning but not from the start)
+w=6 pieces=ITZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISJL cap=8 holes<=1: NO STRATEGY  (3128371 reachable states, 352169 boards, 0 winning but not from the start)
+w=6 pieces=IOTSZ cap=8 holes<=0: NO STRATEGY  (1095949 reachable states, 50185 boards, 0 winning but not from the start)
+w=6 pieces=IZJL cap=8 holes<=1: NO STRATEGY  (3128371 reachable states, 352169 boards, 0 winning but not from the start)
+w=6 pieces=ITJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSJ cap=8 holes<=0: NO STRATEGY  (1857593 reachable states, 63247 boards, 0 winning but not from the start)
+w=6 pieces=IOTSL cap=8 holes<=0: NO STRATEGY  (1843458 reachable states, 63073 boards, 0 winning but not from the start)
+w=6 pieces=ISZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTZJ cap=8 holes<=0: NO STRATEGY  (1843458 reachable states, 63073 boards, 0 winning but not from the start)
+w=6 pieces=IOTSZ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTZL cap=8 holes<=0: NO STRATEGY  (1857593 reachable states, 63247 boards, 0 winning but not from the start)
+w=6 pieces=IZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTJL cap=8 holes<=0: NO STRATEGY  (2285584 reachable states, 64319 boards, 0 winning but not from the start)
+w=6 pieces=IOSZJ cap=8 holes<=0: NO STRATEGY  (622243 reachable states, 36390 boards, 0 winning but not from the start)
+w=6 pieces=IOTSL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZL cap=8 holes<=0: NO STRATEGY  (622243 reachable states, 36390 boards, 0 winning but not from the start)
+w=6 pieces=IOTZJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSJL cap=8 holes<=0: NO STRATEGY  (1313499 reachable states, 38617 boards, 0 winning but not from the start)
+w=6 pieces=IOTZL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZJ cap=8 holes<=1: NO STRATEGY  (8453565 reachable states, 362565 boards, 0 winning but not from the start)
+w=6 pieces=IOTZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOZJL cap=8 holes<=0: NO STRATEGY  (1313499 reachable states, 38617 boards, 0 winning but not from the start)
+w=6 pieces=IOTZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZL cap=8 holes<=1: NO STRATEGY  (8453565 reachable states, 362565 boards, 0 winning but not from the start)
+w=6 pieces=IOTJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJ cap=8 holes<=0: NO STRATEGY  (1699539 reachable states, 61266 boards, 0 winning but not from the start)
+w=6 pieces=ITSZL cap=8 holes<=0: NO STRATEGY  (1699539 reachable states, 61266 boards, 0 winning but not from the start)
+w=6 pieces=IOSZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSJL cap=8 holes<=0: NO STRATEGY  (2342813 reachable states, 65184 boards, 0 winning but not from the start)
+w=6 pieces=IOZJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITZJL cap=8 holes<=0: NO STRATEGY  (2342813 reachable states, 65184 boards, 0 winning but not from the start)
+w=6 pieces=ISZJL cap=8 holes<=0: NO STRATEGY  (1052144 reachable states, 40339 boards, 0 winning but not from the start)
+w=6 pieces=IOZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZJ cap=8 holes<=0: NO STRATEGY  (855959 reachable states, 53391 boards, 0 winning but not from the start)
+w=6 pieces=ITSZL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZL cap=8 holes<=0: NO STRATEGY  (855959 reachable states, 53391 boards, 0 winning but not from the start)
+w=6 pieces=ITSJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSJL cap=8 holes<=0: NO STRATEGY  (1174906 reachable states, 58689 boards, 0 winning but not from the start)
+w=6 pieces=ITZJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ISZJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTZJL cap=8 holes<=0: NO STRATEGY  (1174906 reachable states, 58689 boards, 0 winning but not from the start)
+w=6 pieces=ITSJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZJ cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZJL cap=8 holes<=0: NO STRATEGY  (266692 reachable states, 32925 boards, 0 winning but not from the start)
+w=6 pieces=ISZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJL cap=8 holes<=0: NO STRATEGY  (1125677 reachable states, 58103 boards, 0 winning but not from the start)
+w=6 pieces=IOTSZL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZJ cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZJL cap=8 holes<=1: NO STRATEGY  (3864156 reachable states, 367919 boards, 0 winning but not from the start)
+w=6 pieces=IOTSJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSZL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTSJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTZJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOTZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=IOSZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJL cap=8 holes<=1: TOO BIG (more than 12000000 reachable states)
+w=6 pieces=ITSZJL cap=8 holes<=2: TOO BIG (more than 12000000 reachable states)

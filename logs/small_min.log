@@ -1,0 +1,82 @@
+small/graphs/w6_IOS_c8_h1.bin: 1029 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 0.1s
+small/graphs/w6_IOZ_c8_h1.bin: 1029 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 0.1s
+small/graphs/w6_IOZ_c8_h2.bin: 1279 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 0.2s
+small/graphs/w6_IOS_c8_h2.bin: 1279 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 0.2s
+small/graphs/w6_IZJ_c8_h0.bin: 3420 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 0.3s
+small/graphs/w6_ISL_c8_h0.bin: 3420 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 0.4s
+small/graphs/w6_IZL_c8_h0.bin: 4187 winning states; smallest strategy 19 states on 10 boards; PROVEN MINIMUM; counting bound 14; 0.5s
+small/graphs/w6_ISJ_c8_h0.bin: 4187 winning states; smallest strategy 19 states on 13 boards; PROVEN MINIMUM; counting bound 14; 0.5s
+small/graphs/w5_ITL_c8_h2.bin: 6503 winning states; smallest strategy 183 states on 100 boards; PROVEN MINIMUM; counting bound 35; 1.0s
+small/graphs/w5_ITJ_c8_h2.bin: 6503 winning states; smallest strategy 183 states on 97 boards; PROVEN MINIMUM; counting bound 35; 1.1s
+small/graphs/w6_IOT_c8_h0.bin: 7233 winning states; smallest strategy 29 states on 17 boards; PROVEN MINIMUM; counting bound 14; 1.2s
+small/graphs/w5_IO_c8_h0.bin: 4019 winning states; smallest strategy 31 states on 20 boards; not proven, lower bound 24; counting bound 15; 240.0s
+small/graphs/w5_IO_c8_h1.bin: 5747 winning states; smallest strategy 31 states on 22 boards; not proven, lower bound 25; counting bound 15; 240.2s
+small/graphs/w5_IO_c8_h2.bin: 10034 winning states; smallest strategy 31 states on 18 boards; not proven, lower bound 20; counting bound 15; 240.1s
+small/graphs/w5_IJL_c8_h0.bin: 9290 winning states; smallest strategy 71 states on 36 boards; not proven, lower bound 58; counting bound 35; 240.1s
+small/graphs/w5_ITZ_c8_h0.bin: 10040 winning states; smallest strategy 75 states on 42 boards; PROVEN MINIMUM; counting bound 35; 15.7s
+small/graphs/w5_ITS_c8_h0.bin: 10040 winning states; smallest strategy 75 states on 42 boards; PROVEN MINIMUM; counting bound 35; 17.1s
+small/graphs/w6_IO_c8_h0.bin: 11005 winning states; smallest strategy 19 states on 13 boards; not proven, lower bound 14; counting bound 9; 240.1s
+small/graphs/w5_IT_c8_h0.bin: 14603 winning states; smallest strategy 31 states on 17 boards; not proven, lower bound 27; counting bound 15; 240.1s
+small/graphs/w5_IOL_c8_h0.bin: 13182 winning states; smallest strategy 71 states on 30 boards; not proven, lower bound 57; counting bound 35; 240.2s
+small/graphs/w5_IOJ_c8_h0.bin: 13182 winning states; smallest strategy 71 states on 41 boards; not proven, lower bound 60; counting bound 35; 240.1s
+small/graphs/w6_ITZ_c8_h0.bin: 14835 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 9.3s
+small/graphs/w6_ITS_c8_h0.bin: 14835 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 8.9s
+small/graphs/w6_ITJL_c8_h0.bin: 14379 winning states; smallest strategy 277 states on 144 boards; PROVEN MINIMUM; counting bound 45; 14.2s
+small/graphs/w5_ITZ_c8_h1.bin: 16335 winning states; smallest strategy 75 states on 40 boards; PROVEN MINIMUM; counting bound 35; 34.7s
+small/graphs/w5_ITS_c8_h1.bin: 16335 winning states; smallest strategy 75 states on 41 boards; PROVEN MINIMUM; counting bound 35; 56.9s
+small/graphs/w5_ITZ_c8_h2.bin: 17184 winning states; smallest strategy 75 states on 40 boards; PROVEN MINIMUM; counting bound 35; 39.4s
+small/graphs/w5_ITS_c8_h2.bin: 17184 winning states; smallest strategy 75 states on 41 boards; PROVEN MINIMUM; counting bound 35; 33.2s
+small/graphs/w6_IZL_c8_h1.bin: 17953 winning states; smallest strategy 19 states on 11 boards; PROVEN MINIMUM; counting bound 14; 10.0s
+small/graphs/w6_ISJ_c8_h1.bin: 17953 winning states; smallest strategy 19 states on 10 boards; PROVEN MINIMUM; counting bound 14; 10.5s
+small/graphs/w6_IZJ_c8_h1.bin: 18044 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 11.6s
+small/graphs/w6_ISL_c8_h1.bin: 18044 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 10.5s
+small/graphs/w5_IL_c8_h0.bin: 16103 winning states; smallest strategy 31 states on 20 boards; not proven, lower bound 21; counting bound 15; 240.1s
+small/graphs/w5_IJ_c8_h0.bin: 16103 winning states; smallest strategy 31 states on 21 boards; not proven, lower bound 22; counting bound 15; 240.1s
+small/graphs/w6_IO_c8_h1.bin: 16785 winning states; smallest strategy 19 states on 13 boards; not proven, lower bound 16; counting bound 9; 240.1s
+small/graphs/w6_ITL_c8_h0.bin: 23955 winning states; smallest strategy 26 states on 14 boards; PROVEN MINIMUM; counting bound 14; 18.8s
+small/graphs/w6_ITJ_c8_h0.bin: 23955 winning states; smallest strategy 26 states on 14 boards; PROVEN MINIMUM; counting bound 14; 49.0s
+small/graphs/w5_IJL_c8_h1.bin: 18437 winning states; smallest strategy 48 states on 29 boards; not proven, lower bound 43; counting bound 35; 240.0s
+small/graphs/w6_IOL_c8_h0.bin: 27314 winning states; smallest strategy 15 states on 8 boards; PROVEN MINIMUM; counting bound 14; 8.5s
+small/graphs/w6_IOJ_c8_h0.bin: 27314 winning states; smallest strategy 15 states on 9 boards; PROVEN MINIMUM; counting bound 14; 9.3s
+small/graphs/w5_IOL_c8_h1.bin: 23657 winning states; smallest strategy 71 states on 39 boards; not proven, lower bound 56; counting bound 35; 240.1s
+small/graphs/w5_IOJ_c8_h1.bin: 23657 winning states; smallest strategy 71 states on 42 boards; not proven, lower bound 55; counting bound 35; 240.0s
+small/graphs/w6_IJL_c8_h0.bin: 29886 winning states; smallest strategy 15 states on 9 boards; PROVEN MINIMUM; counting bound 14; 7.9s
+small/graphs/w5_IJL_c8_h2.bin: 24340 winning states; smallest strategy 43 states on 20 boards; not proven, lower bound 42; counting bound 35; 240.5s
+small/graphs/w5_IL_c8_h1.bin: 34951 winning states; smallest strategy 31 states on 19 boards; not proven, lower bound 17; counting bound 15; 240.1s
+small/graphs/w5_IJ_c8_h1.bin: 34951 winning states; smallest strategy 31 states on 20 boards; not proven, lower bound 21; counting bound 15; 240.1s
+small/graphs/w5_IOL_c8_h2.bin: 32947 winning states; smallest strategy 71 states on 38 boards; not proven, lower bound 51; counting bound 35; 240.1s
+small/graphs/w6_IOT_c8_h1.bin: 33885 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 27.1s
+small/graphs/w6_IZL_c8_h2.bin: 40681 winning states; smallest strategy 19 states on 11 boards; PROVEN MINIMUM; counting bound 14; 15.1s
+small/graphs/w6_ISJ_c8_h2.bin: 40681 winning states; smallest strategy 19 states on 10 boards; PROVEN MINIMUM; counting bound 14; 21.7s
+small/graphs/w6_IZJ_c8_h2.bin: 42826 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 18.3s
+small/graphs/w6_ISL_c8_h2.bin: 42826 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 16.1s
+small/graphs/w5_IOJ_c8_h2.bin: 32947 winning states; smallest strategy 71 states on 34 boards; not proven, lower bound 51; counting bound 35; 240.1s
+small/graphs/w6_ITZ_c8_h1.bin: 57027 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 21.2s
+small/graphs/w6_ITS_c8_h1.bin: 57027 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 33.2s
+small/graphs/w6_IO_c8_h2.bin: 38179 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 16; counting bound 9; 240.2s
+small/graphs/w6_IOL_c8_h1.bin: 61750 winning states; smallest strategy 15 states on 8 boards; PROVEN MINIMUM; counting bound 14; 29.1s
+small/graphs/w5_IT_c8_h1.bin: 51940 winning states; smallest strategy 31 states on 23 boards; not proven, lower bound 25; counting bound 15; 240.2s
+small/graphs/w6_IOJL_c8_h0.bin: 42235 winning states; smallest strategy 61 states on 33 boards; not proven, lower bound 46; counting bound 45; 240.2s
+small/graphs/w6_IOJ_c8_h1.bin: 61750 winning states; smallest strategy 15 states on 9 boards; PROVEN MINIMUM; counting bound 14; 32.0s
+small/graphs/w6_IJL_c8_h1.bin: 66573 winning states; smallest strategy 15 states on 8 boards; PROVEN MINIMUM; counting bound 14; 25.0s
+small/graphs/w5_IT_c8_h2.bin: 68522 winning states; smallest strategy 31 states on 20 boards; not proven, lower bound 25; counting bound 15; 240.5s
+small/graphs/w5_IL_c8_h2.bin: 83779 winning states; smallest strategy 31 states on 20 boards; not proven, lower bound 17; counting bound 15; 240.3s
+small/graphs/w5_IJ_c8_h2.bin: 83779 winning states; smallest strategy 31 states on 23 boards; not proven, lower bound 18; counting bound 15; 241.3s
+small/graphs/w6_IL_c8_h0.bin: 79214 winning states; smallest strategy 19 states on 15 boards; not proven, lower bound 12; counting bound 9; 240.2s
+small/graphs/w6_IOT_c8_h2.bin: 77615 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 69.6s
+small/graphs/w6_IJ_c8_h0.bin: 79214 winning states; smallest strategy 19 states on 12 boards; not proven, lower bound 13; counting bound 9; 240.4s
+small/graphs/w6_ITL_c8_h1.bin: 103161 winning states; smallest strategy 22 states on 13 boards; PROVEN MINIMUM; counting bound 14; 62.3s
+small/graphs/w6_ITJ_c8_h1.bin: 103161 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 57.8s
+small/graphs/w6_ITZ_c8_h2.bin: 143593 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 74.1s
+small/graphs/w6_IT_c8_h0.bin: 81460 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 15; counting bound 9; 240.4s
+small/graphs/w6_IOJL_c8_h1.bin: 74420 winning states; smallest strategy 61 states on 35 boards; not proven, lower bound 45; counting bound 45; 240.4s
+small/graphs/w6_ITS_c8_h2.bin: 143593 winning states; smallest strategy 22 states on 12 boards; PROVEN MINIMUM; counting bound 14; 84.1s
+small/graphs/w6_IOL_c8_h2.bin: 188273 winning states; smallest strategy 15 states on 11 boards; PROVEN MINIMUM; counting bound 14; 93.1s
+small/graphs/w6_IOJ_c8_h2.bin: 188273 winning states; smallest strategy 15 states on 9 boards; PROVEN MINIMUM; counting bound 14; 72.0s
+small/graphs/w6_IJL_c8_h2.bin: 204203 winning states; smallest strategy 15 states on 9 boards; PROVEN MINIMUM; counting bound 14; 68.4s
+small/graphs/w6_IL_c8_h1.bin: 217584 winning states; smallest strategy 19 states on 13 boards; not proven, lower bound 12; counting bound 9; 241.5s
+small/graphs/w6_IJ_c8_h1.bin: 217584 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 12; counting bound 9; 247.0s
+small/graphs/w6_IT_c8_h1.bin: 321455 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 14; counting bound 9; 241.4s
+small/graphs/w6_IL_c8_h2.bin: 689780 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 11; counting bound 9; 248.4s
+small/graphs/w6_IJ_c8_h2.bin: 689780 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 12; counting bound 9; 242.2s
+small/graphs/w6_IT_c8_h2.bin: 983612 winning states; smallest strategy 19 states on 14 boards; not proven, lower bound 4; counting bound 9; 241.9s

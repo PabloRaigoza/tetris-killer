@@ -1,0 +1,5 @@
+  [30s] 7945300 situations, 1259004 boards, 157412 boards waiting
+  [60s] 15718037 situations, 1939342 boards, 118273 boards waiting
+  [90s] 23240465 situations, 2361177 boards, 26500 boards waiting
+grown (depth 1): 24988529 situations on 2436243 boards  (98s)
+after re-closing inside itself: 19881031 situations on 2231753 boards

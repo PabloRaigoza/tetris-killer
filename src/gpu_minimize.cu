@@ -22,6 +22,7 @@
 #define MINIMIZE_NO_MAIN
 #include "minimize.cpp"
 #include <cuda_runtime.h>
+#include <string>
 typedef uint32_t u32;
 #define CK(x) do { cudaError_t e_ = (x); if (e_ != cudaSuccess) { fprintf(stderr, "CUDA error %s at line %d\n", cudaGetErrorString(e_), __LINE__); exit(9); } } while (0)
 
@@ -102,6 +103,9 @@ int main(int argc, char** argv) {
   else { for (u64 s = 0; s < N; s++) { bool any = false; for (int w = 0; w < W14; w++) any |= ORIG[s*W14+w] != 0; if (any) allowed.push_back(s); }
       for (uint32_t s : allowed) memcpy(&A[(u64)s*W14], &ORIG[(u64)s*W14], W14*8);
       closure(0); best = refine(take()); report("closure + refine of the input", best); }
+  const bool FLOOR = !SM && getenv("ORDER") && !strcmp(getenv("ORDER"), "floor");   // ORDER=floor: delete the fullest boards first, close only at the end
+  int curF = 39; double Kmin = getenv("KMIN") ? atof(getenv("KMIN")) : 256;
+  vector<uint8_t> floorOf(N); for (u64 s = 0; s < N; s++) { int sum = 0; for (int i = 0; i < NC; i++) sum += SURF[s][i]; floorOf[s] = sum / 4; }
   vector<uint8_t> essential(N, 0); vector<int32_t> cidx(N, -1); vector<u64> ESS; if (SM) ESS.assign(N*W14, 0);   // essential boards / situations
   size_t freeB, totalB; CK(cudaMemGetInfo(&freeB, &totalB));
 
@@ -127,7 +131,7 @@ int main(int argc, char** argv) {
     d.R = min<size_t>(2048, (size_t)((budget - fixed) / ((double)nb * (112 + 2 + 0.2))));
     if (d.R < 8) { fprintf(stderr, "not enough GPU memory\n"); return 5; }
     u32 R = d.R; d.A = dalloc<u32>((u64)(R+1)*nb*28); d.succOff = dalloc<u32>(so.size()); d.succDst = dalloc<u32>(sd.size()); d.predOff = dalloc<u32>(po.size()); d.predDst = dalloc<u32>(pd.size());
-    size_t RLMAX = (SM ? (size_t)best.states : (size_t)nb) * 2 + 4096; d.roff = dalloc<u32>(R+1); d.rlist = dalloc<u32>(RLMAX); d.eoff = dalloc<u32>(eo.size()); d.ecand = dalloc<u32>(ec.size()); d.cnt = dalloc<u32>(R);
+    size_t RLMAX = (SM ? (size_t)best.states * 2 : (size_t)nb * 64) + 4096; d.roff = dalloc<u32>(R+1); d.rlist = dalloc<u32>(RLMAX); d.eoff = dalloc<u32>(eo.size()); d.ecand = dalloc<u32>(ec.size()); d.cnt = dalloc<u32>(R);
     d.dc = dalloc<uint8_t>((u64)R*nb); d.dn = dalloc<uint8_t>((u64)R*nb); d.dead = dalloc<int>(R); d.changed = dalloc<int>(1);
     up(d.succOff, so); up(d.succDst, sd); up(d.predOff, po); up(d.predDst, pd); up(d.eoff, eo); up(d.ecand, ec);
     vector<u32> a32((u64)nb*28);     // host copy of the base
@@ -157,12 +161,18 @@ int main(int argc, char** argv) {
         if (!SM) { bool any = false; for (int w = 0; w < 28; w++) any |= a[w] != 0; if (any && !essential[B[j]]) pool.push_back(j); }
         else { const u32* es = (const u32*)&ESS[(u64)B[j]*W14]; for (int w = 0; w < 28; w++) { u32 v = a[w] & ~es[w]; while (v) { int bt = __builtin_ctz(v); v &= v-1; pool.push_back(j << 10 | (w*32+bt)); } } } }
       bool finished = pool.empty();
+      if (FLOOR && !finished) {       // coarse-to-fine passes, each from the fullest floor down: work on one floor until batches of Kmin fail there
+        for (;;) { vector<u32> pf; for (u32 j : pool) if (floorOf[B[j]] == curF) pf.push_back(j);
+          if (!pf.empty()) { pool.swap(pf); break; }
+          if (--curF < 0) { curF = 39; Kmin = Kmin / 4; printf("[%6.1f min] next pass, batches down to %d; boards alive %u\n", el(), max(1, (int)Kmin), alive); fflush(stdout); } K = 4096; } }
       if (!finished && !timeup) {
-        shuffle(pool.begin(), pool.end(), rng); size_t pos = 0; vector<vector<u32>> lists(R); int kint = max(1, (int)K);
+        shuffle(pool.begin(), pool.end(), rng);
+        size_t pos = 0; vector<vector<u32>> lists(R); int kint = max(1, (int)K); if (FLOOR) kint = max(1, min(kint, (int)(pool.size() / R)));
         for (u32 r = 0; r < R; r++) { int k = (r % 4 == 0 || pool.size() < (size_t)R * kint) ? 1 : kint; for (int q = 0; q < k; q++) { lists[r].push_back(pool[pos]); pos = (pos + 1) % pool.size(); } }
         vector<u32> c = trial(lists); trials += R; vector<u32> okr; u32 nk = 0, okk = 0, n1 = 0, ok1 = 0, ess = 0;
         for (u32 r = 0; r < R; r++) { bool ok = c[r] > 0; if (lists[r].size() == 1) { n1++; ok1 += ok; if (!ok) { u32 it = lists[r][0]; if (SM) { u32 bit = it & 1023; ESS[(u64)B[it >> 10]*W14 + (bit >> 6)] |= 1ull << (bit & 63); } else essential[B[it]] = 1; ess++; } } else { nk++; okk += ok; } if (ok) okr.push_back(r); }
-        if (nk) { if (okk * 2 > nk) K = min(K * 2, 4096.0); else if (okk * 10 < nk) K = max(1.0, K / 2); }
+        if (nk) { if (okk * 2 > nk) K = min(K * 2, FLOOR ? 65536.0 : 4096.0); else if (okk * 10 < nk) K = max(1.0, K / 2); }
+        if (FLOOR && K < Kmin) { if (--curF < 0) { curF = 39; Kmin = Kmin / 4; printf("[%6.1f min] next pass, batches down to %d; boards alive %u\n", el(), max(1, (int)Kmin), alive); fflush(stdout); } K = 4096; }
         u32 bestr = ~0u, bestc = ~0u; vector<vector<u32>> ul(R);
         if (okr.size() == 1) { bestr = okr[0]; bestc = c[bestr]; }
         else if (okr.size() > 1) {      // union round: replica 0 = all surviving batches, then random subsets, last = the single best
@@ -176,6 +186,13 @@ int main(int argc, char** argv) {
         rounds++;
         if (rounds % 10 == 0 || bestr == ~0u) { printf("[%6.1f min] round %d: batch %d ok %u/%u, single ok %u/%u (+%u essential), pool %zu, %s alive %u\n", el(), rounds, kint, okk, nk, ok1, n1, ess, pool.size(), SM ? "situations" : "boards", alive); fflush(stdout); }
       }
+      if (FLOOR && !finished && !timeup) {              // floor order: never cut down to a closure early; just drop dead boards from the instance
+        if (alive <= 0.7 * nb) { Sparse T; for (u32 j = 0; j < nb; j++) { bool any = false; for (int w = 0; w < 28; w++) any |= a32[(u64)j*28+w] != 0; if (!any) continue; T.boards.push_back(B[j]); size_t q = T.m.size(); T.m.resize(q + W14); memcpy(&T.m[q], &a32[(u64)j*28], 112); for (int w = 0; w < W14; w++) T.states += __builtin_popcountll(T.m[q+w]); }
+          report("instance rebuilt on the boards alive", T); best = std::move(T); rebuilt = true; }
+        if (el() - lastck >= 5) { lastck = el(); std::string tmp = std::string(argv[3]) + ".alive.tmp", fin = std::string(argv[3]) + ".alive"; FILE* o = fopen(tmp.c_str(), "wb"); uint32_t c = 0; fwrite(&c, 4, 1, o);   // checkpoint: restart with this file as start.w
+          for (u32 j = 0; j < nb; j++) { bool any = false; for (int w = 0; w < 28; w++) any |= a32[(u64)j*28+w] != 0; if (!any) continue; c++; fwrite(&B[j], 4, 1, o); fwrite(&a32[(u64)j*28], 4, 28, o); }
+          fseek(o, 0, SEEK_SET); fwrite(&c, 4, 1, o); fclose(o); rename(tmp.c_str(), fin.c_str()); }
+        continue; }
       if (finished || timeup || el() - lastck >= 4) {   // CPU: re-close from the entries inside the GPU's base
         for (uint32_t s : allowed) memset(&A[(u64)s*W14], 0, W14*8); allowed.clear();
         for (u32 j = 0; j < nb; j++) { bool any = false; for (int w = 0; w < 28; w++) any |= a32[(u64)j*28+w] != 0; if (any) { memcpy(&A[(u64)B[j]*W14], &a32[(u64)j*28], 112); allowed.push_back(B[j]); } }

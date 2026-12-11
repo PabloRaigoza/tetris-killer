@@ -1,0 +1,37 @@
+[    3s] floor 27: deleted a chunk of 1 boards; 8331617 boards alive
+[    3s] floor 27 done: 8331617 boards alive, 1 trials
+[   24s] floor 26: deleted a chunk of 486 boards; 8317312 boards alive
+[   24s] floor 26 done: 8317312 boards alive, 2 trials
+[   52s] floor 25: deleted a chunk of 8688 boards; 8272744 boards alive
+[   52s] floor 25 done: 8272744 boards alive, 3 trials
+[   81s] floor 24: deleted a chunk of 41756 boards; 8166155 boards alive
+[   81s] floor 24 done: 8166155 boards alive, 4 trials
+[  119s] floor 23: deleted a chunk of 104877 boards; 7953023 boards alive
+[  119s] floor 23 done: 7953023 boards alive, 5 trials
+[  149s] floor 22: deleted a chunk of 185655 boards; 7586861 boards alive
+[  149s] floor 22 done: 7586861 boards alive, 6 trials
+[  181s] floor 21: deleted a chunk of 265815 boards; 6930426 boards alive
+[  181s] floor 21 done: 6930426 boards alive, 7 trials
+[  196s] floor 20 done: 6930426 boards alive, 8 trials
+[  202s] floor 19 done: 6930426 boards alive, 9 trials
+[  208s] floor 18 done: 6930426 boards alive, 10 trials
+[  213s] floor 17 done: 6930426 boards alive, 11 trials
+[  218s] floor 16 done: 6930426 boards alive, 12 trials
+[  222s] floor 15 done: 6930426 boards alive, 13 trials
+[  226s] floor 14 done: 6930426 boards alive, 14 trials
+[  229s] floor 13 done: 6930426 boards alive, 15 trials
+[  231s] floor 12 done: 6930426 boards alive, 16 trials
+[  234s] floor 11 done: 6930426 boards alive, 17 trials
+[  236s] floor 10 done: 6930426 boards alive, 18 trials
+[  238s] floor  9 done: 6930426 boards alive, 19 trials
+[  240s] floor  8 done: 6930426 boards alive, 20 trials
+[  242s] floor  7 done: 6930426 boards alive, 21 trials
+[  243s] floor  6 done: 6930426 boards alive, 22 trials
+[  243s] floor  5 done: 6930426 boards alive, 23 trials
+[  244s] floor  4 done: 6930426 boards alive, 24 trials
+[  245s] floor  3 done: 6930426 boards alive, 25 trials
+[  245s] floor  2 done: 6930426 boards alive, 26 trials
+[  246s] floor  1 done: 6930426 boards alive, 27 trials
+[  246s] floor  0: deleted a chunk of 1 boards; 6930425 boards alive
+[  246s] floor  0 done: 6930425 boards alive, 28 trials
+final: 6930425 boards alive, 640315563 winning situations on them

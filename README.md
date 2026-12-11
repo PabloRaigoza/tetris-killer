@@ -9,7 +9,7 @@ line clear is a Tetris**, forever, for **every** possible order of the bags. It 
 certificate that anyone can check in about a second.
 
 - It needs **no previews**: the bot sees only the piece it is dealt and the piece in hold.
-- The stack never rises above **10 rows**.
+- The stack never rises above **12 rows**.
 - "All Tetris line clears" under 7-bag is listed as an open question on the Hard Drop and
   tetris.wiki "Playing forever" pages. I answer it here with a computer-checked proof
   (hold, zero previews, from the empty board).
@@ -20,13 +20,13 @@ visits them, lets you deal the pieces yourself, and re-checks the whole proof in
 
 ## The winning region in 3D
 
-[![The winning region as a tower of 22 floors](docs/graph.png)](docs/graph.html)
+[![The winning region as a tower of 20 floors](docs/graph.png)](docs/graph.html)
 
 `docs/graph.html` is an interactive version (drag to rotate, point at a dot to see its board).
 Every dot is one board of the certificate. The layout:
 
 - **Up** is the number of pieces on the board. Placing a piece climbs one floor; a Tetris drops
-  nine floors. The region spans 22 floors.
+  nine floors. The region spans 20 floors.
 - **Across a floor** is the shape of the stack: one direction is tilt (left side taller or right
   side taller), the other is bowl or dome (edges taller or middle taller). Flat stacks sit in
   the middle.
@@ -39,11 +39,11 @@ Every dot is one board of the certificate. The layout:
 
 | | |
 |---|---|
-| situations (board, hold piece, pieces left in the bag) | 2,019,725 |
-| distinct boards | 229,366 |
+| situations (board, hold piece, pieces left in the bag) | 792,901 |
+| distinct boards | 182,188 |
 | opening positions before the stack is clean | 29 |
-| file size | 2,486,392 bytes |
-| tallest stack | 10 rows |
+| file size | 1,164,930 bytes |
+| tallest stack | 12 rows |
 
 This is the smallest region I have found so far, not a proven minimum. `logs/` records how it shrank:
 155,464,695 states in the first certificate (990 MB) down to the file above.
@@ -65,8 +65,8 @@ needs only `g++` (C++17). It builds and runs two independent checkers:
 Expected output:
 
 ```
-certificate: 2019725 situations on 229366 boards, 29 opening positions, 2486392 bytes
-region: 2019725 situations checked against 6085915 deals, 0 failures, tallest stack 10
+certificate: 792901 situations on 182188 boards, 29 opening positions, 1164930 bytes
+region: 792901 situations checked against 2365775 deals, 0 failures, tallest stack 12
 opening: 29 positions and 42 starting deals checked, 0 failures
 VERIFIED: from the empty board, every line clear is a Tetris, forever, for every 7-bag order
 ```
@@ -116,7 +116,11 @@ piece that scores the Tetris. Boards in W have no holes, so 9 heights describe t
 | Delete boards while the entry states stay winning | `src/shrink.cpp` | 675,547 boards |
 | Close the region from the entry states, preferring states already in use; delete more boards, re-solve, repeat | `src/minimize.cpp` | 403,751 boards, 3,488,041 situations |
 | Same search on the GPU: hundreds of replicas each delete different boards and re-solve with bit-parallel sweeps | `src/gpu_minimize.cu` | 229,366 boards, 2,019,725 situations |
-| Write the compact file | `src/encode.cpp` | 2.5 MB |
+| Start again from the full table and delete the fullest boards first (whole floors on the CPU, then the GPU in the same order) | `src/peel.cpp`, `src/gpu_minimize.cu` with `ORDER=floor` | 178,152 boards, 939,224 situations |
+| Exact solver (CP-SAT) on bands of floors: free every winning situation on the band, keep the rest fixed, take the proven smallest fill | `src/gfp_on.cpp`, `small/lns_helper.cpp`, `small/lns.py` | 178,395 boards, 835,097 situations (3-floor bands), then 178,411 boards, 818,172 (6-floor bands) |
+| Exact smallest closed sub-region of that result | `small/region_graph.cpp`, `small/minregion.py`, `small/keep2w.py` | 178,411 boards, 817,464 situations |
+| Second fullest-first GPU run (other seed), union of both board sets, exact band solver on the union (in progress) | same tools | 182,188 boards, 792,901 situations |
+| Write the compact file | `src/encode.cpp` | 1.2 MB |
 
 `make regen` reruns the CPU pipeline from nothing (about 25 minutes on 16+ cores, 5 GB of RAM).
 The GPU step is optional and needs CUDA:

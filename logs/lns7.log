@@ -1,0 +1,22 @@
+helper ready: universe 7724119 situations on 195263 boards; current 939224 on 178152
+floors 20 22   free      586 clauses     1405  part      63 ->      63 (OPTIMAL)  total 939224 on 178152 boards  0s
+floors 19 21   free     8106 clauses    17633  part     770 ->     764 (OPTIMAL)  total 939218 on 178152 boards  0s
+floors 18 20   free    38659 clauses    90980  part    5339 ->    5246 (OPTIMAL)  total 939125 on 178152 boards  0s
+floors 17 19   free   119613 clauses   304087  part   20089 ->   19648 (OPTIMAL)  total 938684 on 178152 boards  2s
+floors 16 18   free   279981 clauses   779438  part   47979 ->   46395 (OPTIMAL)  total 937100 on 178152 boards  5s
+floors 15 17   free   481301 clauses  1446917  part   78808 ->   75686 (OPTIMAL)  total 933978 on 178152 boards  11s
+floors 14 16   free   629365 clauses  1950519  part   98384 ->   95052 (OPTIMAL)  total 930646 on 178152 boards  14s
+floors 13 15   free   694941 clauses  2152890  part  103692 ->  101096 (OPTIMAL)  total 928050 on 178152 boards  15s
+floors 12 14   free   800330 clauses  2498533  part  112077 ->  109358 (OPTIMAL)  total 925331 on 178152 boards  20s
+floors 11 13   free  1099764 clauses  3370268  part  151447 ->  146431 (OPTIMAL)  total 920315 on 178152 boards  30s
+floors 10 12   free  1657348 clauses  4869987  part  222096 ->  212292 (OPTIMAL)  total 910511 on 178152 boards  58s
+floors 9 11    free  2287457 clauses  6558476  part  290540 ->  276363 (OPTIMAL)  total 896334 on 178152 boards  126s
+floors 8 10    free  2743103 clauses  7848120  part  322420 ->  306828 (OPTIMAL)  total 880742 on 178152 boards  164s
+floors 7 9     free  2836073 clauses  8241307  part  315486 ->  301296 (OPTIMAL)  total 866552 on 178152 boards  122s
+floors 6 8     free  2583904 clauses  7651148  part  280392 ->  268462 (OPTIMAL)  total 854622 on 178152 boards  82s
+floors 5 7     free  2166913 clauses  6442324  part  228098 ->  220003 (OPTIMAL)  total 846527 on 178238 boards  56s
+floors 4 6     free  1704076 clauses  4952619  part  170780 ->  165943 (OPTIMAL)  total 841690 on 178314 boards  35s
+floors 3 5     free  1310547 clauses  3605184  part  119697 ->  116120 (OPTIMAL)  total 838113 on 178390 boards  27s
+floors 2 4     free   933560 clauses  2421465  part   75804 ->   73342 (OPTIMAL)  total 835651 on 178400 boards  18s
+floors 1 3     free   543594 clauses  1347055  part   38473 ->   37919 (OPTIMAL)  total 835097 on 178393 boards  10s
+floors 0 2     free   221921 clauses   544237  part   13566 ->   13566 (OPTIMAL)  total 835097 on 178395 boards  3s

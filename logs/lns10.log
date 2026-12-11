@@ -1,0 +1,15 @@
+helper ready: universe 15206081 situations on 292396 boards; current 816629 on 178407
+floors 17 19   free   250653 clauses   714161  part   18685 ->   18595 (OPTIMAL)  total 816539 on 178458 boards  8s
+floors 16 18   free   543274 clauses  1665000  part   43648 ->   43417 (OPTIMAL)  total 816308 on 178566 boards  19s
+floors 15 17   free   895078 clauses  2941300  part   71551 ->   71066 (OPTIMAL)  total 815823 on 178673 boards  26s
+floors 14 16   free  1158466 clauses  3931178  part   90190 ->   89456 (OPTIMAL)  total 815089 on 178808 boards  27s
+floors 13 15   free  1308280 clauses  4439598  part   95239 ->   94486 (OPTIMAL)  total 814336 on 178877 boards  27s
+floors 12 14   free  1578971 clauses  5243444  part  101245 ->  100446 (OPTIMAL)  total 813537 on 179078 boards  38s
+floors 11 13   free  2253785 clauses  7140992  part  132589 ->  131494 (OPTIMAL)  total 812442 on 179475 boards  197s
+floors 10 12   free  3405551 clauses 10306202  part  191805 ->  189171 (FEASIBLE)  total 809808 on 180208 boards  1241s
+floors 9 11    free  4657028 clauses 13895900  part  251804 ->  247219 (FEASIBLE)  total 805223 on 180930 boards  1287s
+floors 8 10    free  5501643 clauses 16697558  part  282987 ->  277735 (FEASIBLE)  total 799971 on 181454 boards  1265s
+floors 7 9     free  5565824 clauses 17473905  part  280875 ->  277135 (OPTIMAL)  total 796231 on 181832 boards  247s
+floors 6 8     free  4947144 clauses 16012307  part  254072 ->  250742 (OPTIMAL)  total 792901 on 182188 boards  654s
+floors 5 7     free  4040587 clauses 13174495  part  210350 ->  207818 (OPTIMAL)  total 790369 on 182322 boards  316s
+floors 4 6     free  3234916 clauses 10258949  part  159015 ->  157204 (OPTIMAL)  total 788558 on 182446 boards  87s

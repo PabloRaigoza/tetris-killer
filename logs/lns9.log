@@ -1,0 +1,18 @@
+helper ready: universe 7724119 situations on 195263 boards; current 817464 on 178411
+floors 16 19   free   287501 clauses   824108  part   44486 ->   44446 (OPTIMAL)  total 817424 on 178411 boards  8s
+floors 15 18   free   511854 clauses  1584426  part   76224 ->   76187 (OPTIMAL)  total 817387 on 178411 boards  14s
+floors 14 17   free   710905 clauses  2283607  part  104420 ->  104396 (OPTIMAL)  total 817363 on 178411 boards  21s
+floors 13 16   free   862829 clauses  2772220  part  121718 ->  121709 (OPTIMAL)  total 817354 on 178411 boards  23s
+floors 12 15   free  1032203 clauses  3302587  part  134439 ->  134422 (OPTIMAL)  total 817337 on 178411 boards  25s
+floors 11 14   free  1329368 clauses  4153240  part  166043 ->  166032 (OPTIMAL)  total 817326 on 178411 boards  232s
+floors 10 13   free  1890812 clauses  5693082  part  224070 ->  224044 (OPTIMAL)  total 817300 on 178411 boards  125s
+floors 9 12    free  2624719 clauses  7792907  part  293057 ->  292944 (OPTIMAL)  total 817187 on 178411 boards  261s
+floors 8 11    free  3272141 clauses  9747503  part  351045 ->  350886 (FEASIBLE)  total 817028 on 178411 boards  939s
+floors 7 10    free  3627121 clauses 10798643  part  375581 ->  375401 (FEASIBLE)  total 816848 on 178411 boards  942s
+floors 6 9     free  3551275 clauses 10660266  part  357160 ->  357091 (OPTIMAL)  total 816779 on 178411 boards  292s
+floors 5 8     free  3151597 clauses  9608154  part  309701 ->  309680 (OPTIMAL)  total 816758 on 178415 boards  94s
+floors 4 7     free  2588094 clauses  7781731  part  249874 ->  249845 (OPTIMAL)  total 816729 on 178423 boards  69s
+floors 3 6     free  2025749 clauses  5878849  part  185239 ->  185203 (OPTIMAL)  total 816693 on 178416 boards  47s
+floors 2 5     free  1501253 clauses  4175394  part  124279 ->  124254 (OPTIMAL)  total 816668 on 178415 boards  34s
+floors 1 4     free   964775 clauses  2525979  part   73871 ->   73832 (OPTIMAL)  total 816629 on 178410 boards  22s
+floors 0 3     free   543594 clauses  1352368  part   37210 ->   37210 (OPTIMAL)  total 816629 on 178407 boards  10s
