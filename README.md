@@ -134,5 +134,5 @@ src/legacy/ tools for the first, 990 MB certificate format
 tests/      mutation test
 tables/     small inputs kept in git; the big tables are regenerated
 logs/       run logs
-reports/    literature review and earlier working notes
+reports/    literature review
 ```
