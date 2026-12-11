@@ -1,17 +1,17 @@
 # Tetris, beaten: the first machine-checked proof of all-Tetris play forever
 
-**To our knowledge this is the world's first proof that 7-bag Tetris can be played forever
+**As far as I know, this is the world's first proof that 7-bag Tetris can be played forever
 clearing nothing but Tetrises** — with hold, zero previews, from the empty board, against every
 possible order of the bags.
 
-A bot that plays guideline Tetris (10 columns, 7-bag randomizer, hold) so that **every line
-clear is a Tetris**, forever, for **every** possible order of the bags, together with a
+I built a bot that plays guideline Tetris (10 columns, 7-bag randomizer, hold) so that **every
+line clear is a Tetris**, forever, for **every** possible order of the bags. It comes with a
 certificate that anyone can check in about a second.
 
 - It needs **no previews**: the bot sees only the piece it is dealt and the piece in hold.
 - The stack never rises above **10 rows**.
 - "All Tetris line clears" under 7-bag is listed as an open question on the Hard Drop and
-  tetris.wiki "Playing forever" pages. This repository answers it with a computer-checked proof
+  tetris.wiki "Playing forever" pages. I answer it here with a computer-checked proof
   (hold, zero previews, from the empty board).
 
 **Live page:** `docs/index.html` (GitHub Pages: set Pages to serve the `docs/` folder). It shows the
@@ -30,7 +30,7 @@ visits them, lets you deal the pieces yourself, and re-checks the whole proof in
 | file size | 2,486,392 bytes |
 | tallest stack | 10 rows |
 
-This is the smallest region found so far, not a proven minimum. `logs/` records how it shrank:
+This is the smallest region I have found so far, not a proven minimum. `logs/` records how it shrank:
 155,464,695 states in the first certificate (990 MB) down to the file above.
 
 ## Check it yourself
@@ -72,7 +72,7 @@ move: the board, the piece in hold, and the set of pieces the current bag has no
    moves are listed explicitly; some slide a piece under an overhang.)
 
 By induction the bot never clears one, two or three lines and never tops out. Its whole rule is
-"play any drop that lands in W". The checkers know nothing about how W was found.
+"play any drop that lands in W". The checkers know nothing about how I found W.
 
 ## Certificate format (TOC2)
 
@@ -92,7 +92,7 @@ opening : per position u8 hold, cur, bag, keep, n, n x u16 rows, m, m x u16 rows
 The board is 9 stack columns plus the right-hand column, which stays empty except for the I
 piece that scores the Tetris. Boards in W have no holes, so 9 heights describe them.
 
-## How it was found
+## How I found it
 
 | Step | Program | Result |
 |---|---|---|
@@ -114,7 +114,7 @@ make bin/gpu_minimize
 
 A result from any of the search programs counts only after `make check` accepts the encoded file.
 
-Other restricted models tried with the solver (hold, no previews): height caps 11 and 10 with
+I also tried other restricted models with the solver (hold, no previews): height caps 11 and 10 with
 neighbour difference 3 also have a winning region; cap 9 does not; neighbour difference 2 does not;
 no hold with 0 or 1 preview (cap 12) does not. A failure rules out only that restricted family.
 
@@ -122,7 +122,7 @@ no hold with 0 or 1 preview (cap 12) does not. A failure rules out only that res
 
 - The proof is about the placement puzzle: unlimited thinking time, no gravity or lock-delay pressure.
 - `checker_srs.cpp` is my own implementation of the guideline rules, not a third-party engine.
-- The region is not known to be minimal, and the opening (29 positions) was not minimised.
+- I have not proven the region minimal, and I did not minimise the opening (29 positions).
 
 ## Layout
 
@@ -134,5 +134,5 @@ src/legacy/ tools for the first, 990 MB certificate format
 tests/      mutation test
 tables/     small inputs kept in git; the big tables are regenerated
 logs/       run logs
-reports/    literature review and the earlier handoff note
+reports/    literature review and earlier working notes
 ```
