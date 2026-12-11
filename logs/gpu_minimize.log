@@ -1,0 +1,41 @@
+[   0.0 min] start set                                boards   315642  states   2603176
+[   0.1 min] instance: 315642 boards, 2095515 edges, 806 replicas, self-test ok
+[   1.1 min] round 10: batch 2 ok 72/604, single ok 78/202 (+124 essential), pool 313178, boards alive 314119
+[   2.0 min] round 20: batch 1 ok 0/0, single ok 265/806 (+541 essential), pool 309279, boards alive 311826
+[   2.9 min] round 30: batch 1 ok 0/0, single ok 251/806 (+555 essential), pool 301325, boards alive 309232
+[   3.7 min] round 40: batch 1 ok 0/0, single ok 255/806 (+551 essential), pool 293329, boards alive 306704
+[   5.2 min] closure of GPU base (74152 trials)       boards   268346  states   2232855
+[   5.3 min] instance: 268346 boards, 1730452 edges, 948 replicas, self-test ok
+[   6.0 min] round 10: batch 1 ok 0/0, single ok 162/948 (+786 essential), pool 246342, boards alive 267300
+[   6.7 min] round 20: batch 1 ok 0/0, single ok 147/948 (+801 essential), pool 236877, boards alive 265601
+[   7.4 min] round 30: batch 1 ok 0/0, single ok 167/948 (+781 essential), pool 227411, boards alive 263865
+[   8.0 min] round 40: batch 1 ok 0/0, single ok 161/948 (+787 essential), pool 217931, boards alive 262201
+[   8.7 min] round 50: batch 1 ok 0/0, single ok 152/948 (+796 essential), pool 208459, boards alive 260607
+[   9.4 min] round 60: batch 1 ok 0/0, single ok 140/948 (+808 essential), pool 198979, boards alive 259012
+[   9.9 min] closure of GPU base (113760 trials)      boards   248550  states   2127907
+[  10.0 min] instance: 248550 boards, 1572430 edges, 1024 replicas, self-test ok
+[  10.6 min] round 10: batch 1 ok 0/0, single ok 106/1024 (+918 essential), pool 182864, boards alive 247858
+[  11.2 min] round 20: batch 1 ok 0/0, single ok 108/1024 (+916 essential), pool 172624, boards alive 246670
+[  11.9 min] round 30: batch 1 ok 0/0, single ok 102/1024 (+922 essential), pool 162391, boards alive 245535
+[  12.5 min] round 40: batch 1 ok 0/0, single ok 115/1024 (+909 essential), pool 152151, boards alive 244410
+[  13.2 min] round 50: batch 1 ok 0/0, single ok 106/1024 (+918 essential), pool 141916, boards alive 243291
+[  13.8 min] round 60: batch 1 ok 0/0, single ok 107/1024 (+917 essential), pool 131681, boards alive 242248
+[  14.6 min] closure of GPU base (129024 trials)      boards   238728  states   2092917
+[  14.6 min] instance: 238728 boards, 1493512 edges, 1066 replicas, self-test ok
+[  15.2 min] round 10: batch 1 ok 0/0, single ok 75/1066 (+991 essential), pool 119528, boards alive 238249
+[  15.8 min] round 20: batch 1 ok 0/0, single ok 95/1066 (+971 essential), pool 108868, boards alive 237370
+[  16.5 min] round 30: batch 1 ok 0/0, single ok 89/1066 (+977 essential), pool 98211, boards alive 236506
+[  17.1 min] round 40: batch 1 ok 0/0, single ok 76/1066 (+990 essential), pool 87551, boards alive 235659
+[  17.7 min] round 50: batch 1 ok 0/0, single ok 70/1066 (+996 essential), pool 76897, boards alive 234883
+[  18.3 min] round 60: batch 1 ok 0/0, single ok 76/1066 (+990 essential), pool 66237, boards alive 234062
+[  19.1 min] closure of GPU base (138580 trials)      boards   232742  states   2078116
+[  19.1 min] instance: 232742 boards, 1444715 edges, 1093 replicas, self-test ok
+[  19.7 min] round 10: batch 64 ok 0/0, single ok 76/1093 (+1017 essential), pool 49061, boards alive 232062
+[  20.3 min] round 20: batch 64 ok 0/0, single ok 52/1093 (+1041 essential), pool 38131, boards alive 231434
+[  20.9 min] round 30: batch 64 ok 0/0, single ok 56/1093 (+1037 essential), pool 27201, boards alive 230831
+[  21.6 min] round 40: batch 64 ok 0/0, single ok 66/1093 (+1027 essential), pool 16272, boards alive 230205
+[  22.2 min] round 50: batch 64 ok 0/0, single ok 52/1093 (+1041 essential), pool 5342, boards alive 229575
+[  23.0 min] closure of GPU base (118044 trials), IRREDUNDANT boards   229366  states   2049026
+[  23.1 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  23.7 min] closure of GPU base (0 trials), IRREDUNDANT boards   229366  states   2055556
+[  23.7 min] final                                    boards   229366  states   2049026

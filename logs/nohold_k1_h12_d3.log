@@ -1,0 +1,24 @@
+mode: NO HOLD
+K=1 H=12 D=3 surfaces=8510038 bits/surface=896 table=0.95 GB
+sweep 1: recomputed 8510038, changed 8510038  (11.1s)
+sweep 2: recomputed 8510038, changed 8332455  (18.9s)
+sweep 3: recomputed 8509681, changed 8494187  (24.6s)
+sweep 4: recomputed 8506363, changed 8501295  (29.2s)
+sweep 5: recomputed 8466939, changed 8445284  (33.5s)
+sweep 6: recomputed 8255103, changed 8162489  (36.9s)
+sweep 7: recomputed 7701258, changed 7423896  (39.7s)
+sweep 8: recomputed 6921971, changed 6305690  (41.8s)
+sweep 9: recomputed 6211299, changed 5293059  (43.6s)
+sweep 10: recomputed 5643979, changed 4845645  (45.2s)
+sweep 11: recomputed 4952864, changed 4481646  (46.6s)
+sweep 12: recomputed 3862295, changed 3604045  (47.7s)
+sweep 13: recomputed 2404730, changed 2249263  (48.3s)
+sweep 14: recomputed 1014901, changed 934711  (48.6s)
+sweep 15: recomputed 255242, changed 233094  (48.8s)
+sweep 16: recomputed 41522, changed 39043  (48.8s)
+sweep 17: recomputed 4261, changed 4237  (48.9s)
+sweep 18: recomputed 29, changed 29  (48.9s)
+sweep 19: recomputed 0, changed 0  (48.9s)
+surfaces with any winning state: 0 / 8510038, winning bits 0
+START (empty board): 0 / 42 opening queues are winning
+RESULT: NOT WON in this restricted model

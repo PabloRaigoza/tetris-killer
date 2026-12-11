@@ -1,0 +1,78 @@
+[   0.2 min] closure, low/flat policy           boards   675546  states   7933066
+[   0.2 min] closure, prefer used               boards   542155  states   4610400
+[   0.3 min] closure, prefer used               boards   522755  states   4193689
+[   0.4 min] closure, prefer used               boards   515894  states   4050249
+[   0.5 min] closure, prefer used               boards   512272  states   3974767
+[   0.6 min] closure, prefer used               boards   510738  states   3937194
+[   0.7 min] closure, prefer used               boards   509268  states   3906386
+[   0.7 min] closure, prefer used               boards   508361  states   3886572
+[   0.8 min] closure, prefer used               boards   507655  states   3872064
+[   0.9 min] closure, prefer used               boards   507190  states   3861779
+[   1.0 min] closure, prefer used               boards   506824  states   3854098
+[   1.1 min] closure, prefer used               boards   506606  states   3849083
+[   1.1 min] closure, prefer used               boards   506540  states   3847427
+[   1.2 min] closure, prefer used               boards   506480  states   3845385
+[   1.3 min] closure, prefer used               boards   506479  states   3845373
+[   1.4 min] closure, prefer used               boards   506479  states   3845373
+[   1.4 min] remove states 2.0000%: fails       boards   506479  states   3845373
+[   1.4 min] remove states 1.0000%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 2.0000%: fails       boards   506479  states   3845373
+[   1.4 min] remove states 0.5000%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 1.0000%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.5000%: fails       boards   506479  states   3845373
+[   1.4 min] remove states 0.2500%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.2500%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.1250%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0625%: fails       boards   506479  states   3845373
+[   1.4 min] remove states 0.1250%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0312%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0156%: fails       boards   506479  states   3845373
+[   1.4 min] remove states 0.0625%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0078%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0039%: fails       boards   506479  states   3845373
+[   1.4 min] remove boards 0.0020%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0312%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0156%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0078%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0039%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0020%: fails       boards   506479  states   3845373
+[   1.5 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.5 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.6 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.7 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.8 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.8 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.8 min] remove boards 0.0010%: fails       boards   506479  states   3845373
+[   1.8 min] remove states 0.0010%: fails       boards   506479  states   3845373
+[   1.8 min] final                              boards   506479  states   3845373

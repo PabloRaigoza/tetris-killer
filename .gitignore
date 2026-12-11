@@ -1,0 +1,5 @@
+bin/
+tables/*.bin
+tables/*.w
+__pycache__/
+*.pyc

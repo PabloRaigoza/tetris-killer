@@ -1,0 +1,7 @@
+[   1.0 min] closure, low/flat policy           boards  3363689  states  62169786
+[   1.6 min] closure, prefer used               boards  2764372  states  35128673
+[   2.2 min] closure, prefer used               boards  2688015  states  31927748
+[   2.8 min] closure, prefer used               boards  2661251  states  30764744
+[   3.3 min] closure, prefer used               boards  2647296  states  30159293
+[   3.9 min] closure, prefer used               boards  2637917  states  29774589
+[   4.4 min] closure, prefer used               boards  2631922  states  29525011

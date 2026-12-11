@@ -1,0 +1,7 @@
+[   0.0 min] start set                                boards   229366  states   2019725
+[   0.1 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[   0.6 min] round 10: batch 1 ok 0/0, single ok 10/1110 (+1100 essential), pool 2014717, situations alive 2019671
+[   1.1 min] round 20: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 2003589, situations alive 2019556
+[   1.7 min] round 30: batch 1 ok 0/0, single ok 8/1110 (+1102 essential), pool 1992465, situations alive 2019438
+[   2.3 min] round 40: batch 1 ok 0/0, single ok 7/1110 (+1103 essential), pool 1981346, situations alive 2019331
+[   2.9 min] round 50: batch 1 ok 0/0, single ok 8/1110 (+1102 essential), pool 1970211, situations alive 2019196

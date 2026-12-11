@@ -1,0 +1,23 @@
+[  2.5 min] boards 3363690  states 155464695
+[  3.5 min] tall/bumpy-first remove 672738 of 3363690 boards: ok
+[  4.5 min] boards 1480347  states 52257090
+[  4.6 min] tall/bumpy-first remove 296069 of 1480347 boards: fails
+[  4.8 min] tall/bumpy-first remove 148034 of 1480347 boards: fails
+[  5.9 min] tall/bumpy-first remove 74017 of 1480347 boards: ok
+[  6.8 min] boards 1023534  states 32844704
+[  7.0 min] tall/bumpy-first remove 51176 of 1023534 boards: fails
+[  7.1 min] tall/bumpy-first remove 25588 of 1023534 boards: fails
+[  7.2 min] tall/bumpy-first remove 12794 of 1023534 boards: fails
+[  7.2 min] random remove 102298 of 1023534 boards: fails
+[  7.2 min] random remove 50929 of 1023534 boards: fails
+[  7.3 min] random remove 25761 of 1023534 boards: fails
+[  7.3 min] random remove 12738 of 1023534 boards: fails
+[  7.8 min] random remove 6472 of 1023534 boards: ok
+[  8.8 min] boards 824729  states 24614809
+[  8.8 min] random remove 6829 of 824729 boards: fails
+[  9.4 min] random remove 3390 of 824729 boards: ok
+[  9.7 min] boards 675547  states 18742964
+[  9.7 min] random remove 3477 of 675547 boards: fails
+[  9.8 min] random remove 1799 of 675547 boards: fails
+[ 10.0 min] boards 675547  states 18742964
+final: boards 675547 states 18742964, table written to tables/k0_small.bin

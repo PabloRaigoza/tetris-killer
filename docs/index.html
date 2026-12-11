@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetris-only bot with proof</title>
+<meta name="claude:search" content="A bot that stacks tetrominoes so that every line clear is four lines at once, forever, under 7-bag piece order with a hold piece. The page carries the complete strategy certificate: a live game shows pieces falling on a 10 by 20 board while a map of every board in the proof lights up as the bot visits it, with a speed slider and optional 8-bit sound effects, drawn in a retro console style; you can deal the pieces yourself and re-check every situation of the proof in your browser. Also called a winning region, strategy certificate or safety-game proof.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* look: original 8-bit console style (pixel display face, square corners, bevelled blocks), single dark theme by choice.
+   layout: one column; summary tiles, then the live game (board left, map of the certificate's boards right, controls under), then the in-browser check, then how the certificate works */
+:root{ color-scheme:dark;
+  --bg:#0b0b14; --surface:#14142a; --ink:#f4f4f8; --muted:#a6a9c8; --line:#3a3a66;
+  --seq-hi:#4fc3ff; --accent:#ff5a3c; --cell:#8388b8; --good:#58e070; --bad:#ff6b6b; --well:#101020;
+  --p0:#35d0e8; --p1:#f2d13c; --p2:#b06cf0; --p3:#4fd66b; --p4:#f0503c; --p5:#4a78f0; --p6:#f09a30;
+  --display:"Press Start 2P","IBM Plex Mono",ui-monospace,monospace; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.55}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:19px;line-height:1.5;font-weight:400;margin:0;text-wrap:balance;color:var(--p1)}
+h2{font-family:var(--display);font-size:12px;line-height:1.6;font-weight:400;margin:0 0 6px;color:var(--seq-hi)}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:0;padding:18px;display:flex;flex-direction:column;gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--surface);border:2px solid var(--line);border-radius:0;padding:12px 14px}
+.tile b{display:block;font-family:var(--display);font-size:13px;line-height:2;font-weight:400;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:13px}
+.ok{color:var(--good);font-weight:600}
+.err{color:var(--bad);font-weight:600}
+.play{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:720px){.play{grid-template-columns:1fr}}
+#map{width:100%}
+.maplegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:baseline}
+input[type=range]{accent-color:var(--seq-hi);width:180px}
+canvas{display:block;max-width:100%;height:auto;border:2px solid var(--line);border-radius:0;background:var(--surface)}
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.label{font-size:13px;color:var(--muted);margin-bottom:6px}
+button{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:0;padding:8px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--seq-hi)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--seq-hi);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+button.primary{background:var(--seq-hi);border-color:var(--seq-hi);color:#0b0b14;font-weight:500}
+button{box-shadow:3px 3px 0 #000}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+canvas{image-rendering:pixelated}
+.deal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px}
+.deal button{padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--mono);font-size:13px}
+.deal svg{width:34px;height:20px}
+.hold{display:flex;align-items:center;gap:10px;font-family:var(--mono)}
+.hold svg{width:52px;height:30px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:0;padding:7px 8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.stat{border:2px solid var(--line);border-radius:0;padding:8px 10px}
+.stat b{display:block;font-family:var(--display);font-weight:400;font-size:12px;line-height:2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+#say{min-height:3em}
+.bar{height:10px;border-radius:0;background:var(--well);overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:var(--seq-hi)}
+pre{margin:0;font-family:var(--mono);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+ol{margin:0;padding-left:20px;max-width:68ch;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--mono);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <h1>A bot whose every line clear is four lines, forever</h1>
+    <p class="muted">Rules: 10 columns, 7-bag piece order, one hold piece, no previews, start from the empty board. Whatever order the bags come in, this bot never clears one, two or three lines and never tops out. This page holds the complete strategy and the means to check it.</p>
+  </header>
+
+  <section class="tiles" id="tiles"><div class="tile"><b>Loading</b><span>reading the certificate</span></div></section>
+
+  <section class="card">
+    <div>
+      <h2>Watch it play</h2>
+      <p class="muted">The board on the left is a live game against random 7-bag deals. Each dot on the right is one board from the certificate. When a piece is dealt, every board the bot could safely move to lights up, and it drops the piece onto one of them. Deal the pieces yourself to look for an order that breaks it.</p>
+    </div>
+    <div class="play">
+      <canvas id="board" width="262" height="502" role="img" aria-label="Live board: the bot's game in progress"></canvas>
+      <div class="side">
+        <div>
+          <canvas id="map" width="640" height="400" role="img" aria-label="Map of every board in the certificate; boards the bot visits light up"></canvas>
+          <div class="maplegend"><span><i class="dot" style="background:var(--cell)"></i>board on the list</span><span><i class="dot" style="background:var(--seq-hi)"></i>visited in this game</span><span><i class="dot" style="background:var(--p1)"></i>safe options for the dealt piece</span><span><i class="dot" style="background:var(--accent)"></i>where the bot is now</span></div>
+        </div>
+        <div class="row">
+          <button type="button" id="auto" class="primary">Pause</button>
+          <label for="speed" class="muted" style="font-size:13px">Speed</label>
+          <input type="range" id="speed" min="0" max="8" step="1" value="2">
+          <span id="speedlabel" style="font-family:var(--mono);font-size:13px"></span>
+          <button type="button" id="reset">Start over</button>
+          <button type="button" id="sound" aria-pressed="false">Sound: off</button>
+        </div>
+        <div class="row" style="align-items:flex-start;gap:20px">
+          <div>
+            <div class="label">Bot holds</div>
+            <div class="hold" id="hold">nothing yet</div>
+          </div>
+          <div style="flex:1;min-width:240px">
+            <div class="label" id="deallabel">Deal a piece yourself</div>
+            <div class="deal" id="deal"></div>
+          </div>
+        </div>
+        <div id="say" class="muted"></div>
+        <div class="stats">
+          <div class="stat"><b id="s-pieces">0</b><span>pieces placed</span></div>
+          <div class="stat"><b id="s-tet">0</b><span>four-line clears</span></div>
+          <div class="stat"><b id="s-other">0</b><span>other line clears</span></div>
+          <div class="stat"><b id="s-lit">0</b><span>boards visited</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>Check the proof in this browser</h2>
+      <p class="muted">Playing a billion random pieces proves nothing about the worst bag order. The proof is a closed list of situations. The check below replays every listed situation on a cell grid against every piece the bag could deal, and confirms the bot always has a drop that clears zero or four lines and lands on the list again. It runs here, in JavaScript, and shares no code with the two C++ checkers.</p>
+    </div>
+    <div class="row"><button type="button" id="verify" class="primary" disabled>Check every situation</button><span class="muted" id="vnote"></span></div>
+    <div class="bar"><i id="vbar"></i></div>
+    <pre id="vout"></pre>
+  </section>
+
+  <section class="card">
+    <div>
+      <h2>What the certificate says</h2>
+    </div>
+    <ol>
+      <li>The bot keeps the right-hand column empty and the other nine free of holes, so a board is nine column heights.</li>
+      <li>A situation is what the bot faces just after a move: the board, the piece in hold, and the pieces the bag has not dealt yet.</li>
+      <li>The file lists a set of situations. For each one, and for each piece the bag may deal next, the bot can hard-drop either that piece or the held one so that no line clears, or exactly four do, and the result is on the list again.</li>
+      <li>The first moves from the empty board are listed separately, because a flat floor does not fit every piece. Some of them slide a piece under an overhang.</li>
+      <li>So the bot's whole rule is: play any drop that lands on the list. The list is closed, so the rule never runs out.</li>
+    </ol>
+    <p class="muted" style="font-size:13px">The proof covers the placement puzzle only: unlimited thinking time and no gravity pressure. The list is not known to be the smallest possible.</p>
+  </section>
+</main>
+<script>
+"use strict";
+const P="IOTSZJL", $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US");
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// ---------- rules: pieces as cell sets, board as 10 column bitmasks ----------
+const BASE=[[[0,0],[1,0],[2,0],[3,0]],[[0,0],[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[1,1],[1,0],[2,0]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[2,0],[2,1]]];
+const ROT=BASE.map(b=>{const out=[],seen=new Set();let c=b.map(q=>q.slice());
+  for(let k=0;k<4;k++){const mx=Math.min(...c.map(q=>q[0])),my=Math.min(...c.map(q=>q[1]));
+    const n=c.map(q=>[q[0]-mx,q[1]-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),key=n.join(";");
+    if(!seen.has(key)){seen.add(key);out.push(n)} c=c.map(q=>[q[1],-q[0]])}
+  return out});
+const TOP=20, MAXH=16;
+function fits(b,c,x0,y0){for(const q of c){const x=x0+q[0],y=y0+q[1];if(x<0||x>9||y<0||(b[x]>>>y&1))return false}return true}
+function clearLines(b){let full=-1;for(let x=0;x<10;x++)full&=b[x];if(!full)return 0;let n=0;
+  for(let y=31;y>=0;y--)if(full>>>y&1){n++;for(let x=0;x<10;x++){const lo=b[x]&((1<<y)-1);b[x]=lo|((b[x]>>>(y+1))<<y)}}return n}
+function height(b){let h=0;for(let x=0;x<10;x++)if(b[x])h=Math.max(h,32-Math.clz32(b[x]));return h}
+// a hard drop falls until one of its cells rests on the top filled cell of its column
+const topOf=v=>v?32-Math.clz32(v):0;
+function dropRow(from,c,x0){let y=0;for(const q of c){const t=topOf(from[x0+q[0]])-q[1];if(t>y)y=t}return y}
+function hardDrops(from,p){const out=[];
+  for(const c of ROT[p]){const w=c[3][0]+1;for(let x0=0;x0+w<=10;x0++){const y=dropRow(from,c,x0);
+    const g=from.slice();const cells=[];for(const q of c){g[x0+q[0]]|=1<<(y+q[1]);cells.push([x0+q[0],y+q[1]])}
+    const n=clearLines(g);if((n===0||n===4)&&height(g)<=MAXH)out.push({g,n,cells,c,x0,y})}}
+  return out}
+const SCR=new Int32Array(10);
+function dropTargets(from,p,out){ // same drops, but only the list numbers of the boards they produce
+  for(const c of ROT[p]){const w=c[3][0]+1;for(let x0=0;x0+w<=10;x0++){const y=dropRow(from,c,x0);
+    SCR.set(from);for(let i=0;i<4;i++)SCR[x0+c[i][0]]|=1<<(y+c[i][1]);
+    const n=clearLines(SCR);if((n===0||n===4)&&height(SCR)<=MAXH){const k=findBoard(SCR);if(k>=0)out.push(k)}}}}
+// opening moves: rotate in open air, then left / right / down steps. Returns the path, or null.
+function slidePath(from,p,to){
+  for(const c of ROT[p]){const par=new Map(),q=[];
+    for(let x0=0;x0<10;x0++)if(fits(from,c,x0,TOP)){q.push([x0,TOP]);par.set(x0*64+TOP,-1)}
+    for(let i=0;i<q.length;i++){const [x0,y]=q[i];
+      if(!fits(from,c,x0,y-1)){const g=from.slice();for(const d of c)g[x0+d[0]]|=1<<(y+d[1]);const g2=g.slice();
+        if(clearLines(g2)===0&&g.every((v,k)=>v===to[k])){const path=[];let k=x0*64+y;while(k!==-1){path.push([k>>6,k&63]);k=par.get(k)}return {c,path:path.reverse()}}}
+      for(const [nx,ny] of [[x0,y-1],[x0-1,y],[x0+1,y]])if(!par.has(nx*64+ny)&&fits(from,c,nx,ny)){par.set(nx*64+ny,x0*64+y);q.push([nx,ny])}}}
+  return null}
+const slideOk=(from,p,to)=>slidePath(from,p,to)!==null;
+// ---------- certificate ----------
+let NB=0,NS=0,HB,KEYS,W,OPEN=[],OPENMAP=new Map(),FILEBYTES=0;
+const inW=(j,o,R)=>{const i=o*128+R;return W[j*28+(i>>5)]>>>(i&31)&1};
+function findBoard(g){if(g[9])return -1;let k=0;
+  for(let x=0;x<9;x++){const v=g[x],h=v?32-Math.clz32(v):0;if(v!==((1<<h)-1))return -1;k=k*16+h}
+  let lo=0,hi=NB-1;while(lo<=hi){const m=(lo+hi)>>1,km=KEYS[m];if(km===k)return m;if(km<k)lo=m+1;else hi=m-1}return -1}
+const boardOf=j=>{const b=new Int32Array(10);for(let x=0;x<9;x++)b[x]=(1<<HB[j*9+x])-1;return b};
+const rowsToCols=rows=>{const b=new Int32Array(10);rows.forEach((r,y)=>{for(let x=0;x<10;x++)if(r>>x&1)b[x]|=1<<y});return b};
+const okey=(g,a,b,R)=>Array.from(g).join(",")+"|"+Math.min(a,b)+Math.max(a,b)+"|"+R;
+function decode(buf){
+  const M=new Uint8Array(buf),dv=new DataView(buf);FILEBYTES=M.length;
+  if(String.fromCharCode(M[0],M[1],M[2],M[3])!=="TOC2")throw new Error("not a TOC2 certificate");
+  const H=M[4],D=M[5];NB=dv.getUint32(8,true);NS=dv.getUint32(12,true);const LB=dv.getUint32(16,true),LS=dv.getUint32(20,true),NO=dv.getUint32(24,true);
+  HB=new Uint8Array(NB*9);KEYS=new Float64Array(NB);W=new Uint32Array(NB*28);
+  // boards: walk every valid height vector in lexicographic order, keep the listed ones
+  let p=28,end=28+LB,j=0,skip=0,have=false;const h=new Int32Array(9);
+  const nextGap=()=>{if(j>=NB||p>=end){have=false;return}skip=0;let mul=1;for(;;){const c=M[p++];skip+=(c&127)*mul;mul*=128;if(!(c&128))break}have=true};
+  nextGap();
+  (function rec(i,sum){if(!have)return;
+    if(i===9){if(sum&3)return;if(skip){skip--;return}let k=0;for(let x=0;x<9;x++){HB[j*9+x]=h[x];k=k*16+h[x]}KEYS[j]=k;j++;nextGap();return}
+    const lo=i?Math.max(0,h[i-1]-D):0,hi=i?Math.min(H,h[i-1]+D):H;
+    for(let g=lo;g<=hi&&have;g++){h[i]=g;rec(i+1,sum+g)}})(0,0);
+  if(j!==NB||p!==end)throw new Error("bad board list");
+  end=p+LS;let ns=0;
+  for(j=0;j<NB;j++){const hm=M[p++];for(let o=0;o<7;o++)if(hm>>o&1)for(;;){const c=M[p++],i=o*128+(c&127);W[j*28+(i>>5)]|=1<<(i&31);ns++;if(c&128)break}}
+  if(p!==end||ns!==NS)throw new Error("bad state list");
+  for(let i=0;i<NO;i++){const a=M[p],b=M[p+1],R=M[p+2],keep=M[p+3];p+=4;const gs=[];
+    for(let k=0;k<2;k++){const n=M[p++],rows=[];for(let y=0;y<n;y++){const row=M[p]|M[p+1]<<8;if(row>>10)throw new Error("bad opening list");rows.push(row);p+=2}gs.push(rowsToCols(rows))}
+    const e={a,b,R,keep,g:gs[0],h:gs[1]};OPEN.push(e);OPENMAP.set(okey(e.g,a,b,R),e)}
+}
+// the bot: holding a and b with bag R left, find a move (opening list first, then any drop into the list)
+function botMove(g,a,b,R,wantPath){
+  const e=OPENMAP.get(okey(g,a,b,R));
+  if(e){const place=e.keep===e.a?e.b:e.a,cells=[];for(let x=0;x<10;x++)for(let y=0;y<24;y++)if((e.h[x]>>>y&1)&&!(g[x]>>>y&1))cells.push([x,y]);
+    const sp=wantPath?slidePath(g,place,e.h):null;
+    return {g:e.h.slice(),n:0,cells,place,keep:e.keep,opening:true,node:-1,options:[],c:sp&&sp.c,path:sp&&sp.path}}
+  let pick=null;const options=[];
+  for(const [place,keep] of [[b,a],[a,b]]){for(const d of hardDrops(g,place)){const j=findBoard(d.g);if(j>=0&&inW(j,keep,R)){options.push(j);if(!pick)pick={...d,place,keep,opening:false,node:j}}}if(a===b)break}
+  if(!pick)return null;pick.options=options;
+  if(wantPath){const c=pick.c,w=c[3][0]+1,hh=Math.max(...c.map(q=>q[1]))+1,ys=Math.max(pick.y,20-hh);let x=Math.min(3,10-w);const path=[[x,ys]];
+    while(x!==pick.x0){x+=x<pick.x0?1:-1;path.push([x,ys])}for(let y=ys-1;y>=pick.y;y--)path.push([pick.x0,y]);pick.path=path}
+  return pick}
+const hasMove=(g,a,b,R)=>botMove(g,a,b,R,false)!==null;
+// ---------- in-browser check ----------
+async function verifyAll(progress){
+  let bad=0,checked=0,deals=0,maxh=0;const t0=performance.now();
+  for(let j=0;j<NB;j++){
+    const from=boardOf(j);maxh=Math.max(maxh,height(from));const tgt=[];
+    for(let p=0;p<7;p++){const t=[];dropTargets(from,p,t);tgt.push(t)}
+    for(let o=0;o<7;o++)for(let w=0;w<4;w++){let bits=W[j*28+o*4+w];while(bits){const bt=31-Math.clz32(bits&-bits);bits&=bits-1;const R=w*32+bt;let ok=R>0;
+      for(let r=0;ok&&r<7;r++)if(R>>r&1){const R2=(R&~(1<<r))||127;let mv=false;deals++;
+        for(const t of tgt[o])if(inW(t,r,R2)){mv=true;break}
+        if(!mv)for(const t of tgt[r])if(inW(t,o,R2)){mv=true;break}
+        ok=mv}
+      if(!ok)bad++;checked++}}
+    if((j&4095)===0){progress(j/NB);await new Promise(r=>setTimeout(r,0))}}
+  let obad=0;
+  for(const e of OPEN){const place=e.keep===e.a?e.b:e.a;let ok=(e.keep===e.a||e.keep===e.b)&&e.R>=1&&slideOk(e.g,place,e.h)&&height(e.h)<=MAXH;
+    for(let p=0;ok&&p<7;p++)if(e.R>>p&1)ok=hasMove(e.h,e.keep,p,(e.R&~(1<<p))||127);
+    if(!ok)obad++}
+  const empty=new Int32Array(10);let starts=0;
+  for(let a=0;a<7;a++)for(let b=0;b<7;b++)if(a!==b){starts++;if(!hasMove(empty,a,b,127&~(1<<a)&~(1<<b)))obad++}
+  progress(1);
+  return {bad,checked,deals,maxh,obad,starts,secs:(performance.now()-t0)/1000,good:bad===0&&obad===0&&checked===NS}}
+// ---------- drawing ----------
+function pieceSvg(p,cell){const c=BASE[p],w=Math.max(...c.map(q=>q[0]))+1,hh=Math.max(...c.map(q=>q[1]))+1;
+  return `<svg viewBox="0 0 ${4*cell} ${2*cell}" aria-hidden="true">`+c.map(q=>`<rect x="${(q[0]+(4-w)/2)*cell+.5}" y="${(hh-1-q[1]+(2-hh)/2)*cell+.5}" width="${cell-1}" height="${cell-1}" rx="2" fill="var(--p${p})"/>`).join("")+"</svg>"}
+const CELL=25,cv=$("board"),ctx=cv.getContext("2d");
+function fitCanvas(c,w,h){const dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==w*dpr){c.width=w*dpr;c.height=h*dpr}const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);return x}
+function drawCell(x,y,col){if(y>=20||y<0)return;const X=6+x*CELL+1,Y=1+(19-y)*CELL+1,Z=CELL-1; // flat 8-bit block: black edge, solid colour, white glint
+  ctx.fillStyle="#000";ctx.fillRect(X,Y,Z,Z);ctx.fillStyle=col;ctx.fillRect(X,Y,Z-3,Z-3);
+  ctx.fillStyle="#fff";ctx.fillRect(X,Y,3,3);ctx.fillRect(X+3,Y+3,6,3);ctx.fillRect(X+3,Y+6,3,3)}
+function draw(now){const S=game;fitCanvas(cv,262,502);cv.style.width="262px";
+  ctx.fillStyle="#000";ctx.fillRect(0,0,262,502);ctx.fillStyle=css("--well");ctx.fillRect(6+9*CELL,1,CELL,500);
+  ctx.strokeStyle="#1c1c34";ctx.lineWidth=1;ctx.beginPath();
+  for(let x=0;x<=10;x++){ctx.moveTo(6+x*CELL+.5,1);ctx.lineTo(6+x*CELL+.5,501)}
+  for(let y=0;y<=20;y++){ctx.moveTo(6,1+y*CELL+.5);ctx.lineTo(6+10*CELL,1+y*CELL+.5)}ctx.stroke();
+  const cols=[0,1,2,3,4,5,6].map(i=>css("--p"+i)),ink=css("--ink");
+  for(let y=0;y<20;y++){const fl=S.flash&&S.flash.rows.includes(y);for(let x=0;x<10;x++){const v=S.color[y][x];if(v)drawCell(x,y,fl?ink:cols[v-1])}}
+  if(S.anim){const A=S.anim,k=Math.min(A.path.length-1,Math.floor((now-A.t0)/A.dur*A.path.length)),[x0,y0]=A.path[Math.max(0,k)];
+    for(const q of A.c)drawCell(x0+q[0],y0+q[1],cols[A.m.place])}
+  else{ctx.strokeStyle=ink;ctx.lineWidth=2;for(const [x,y] of S.last)if(y<20)ctx.strokeRect(6+x*CELL+2,1+(19-y)*CELL+2,CELL-3,CELL-3)}}
+// ---------- the map: one dot per listed board ----------
+const MW=640,MH=400,ML=14,MB=30,MT=8,MR=8,mapcv=$("map");let PX,PY,LIT,baseLayer,litLayer,LEVELS=1,ROUGH=1,litCount=0;
+const hash=j=>{let x=(j+1)*2654435761>>>0;x^=x>>>15;x=Math.imul(x,2246822519)>>>0;x^=x>>>13;return x/4294967296};
+function buildMap(){PX=new Float32Array(NB);PY=new Float32Array(NB);LIT=new Uint8Array(NB);const lv=new Uint8Array(NB),ro=new Uint8Array(NB);LEVELS=1;ROUGH=1;
+  for(let j=0;j<NB;j++){let s=0,r=0;for(let x=0;x<9;x++){s+=HB[j*9+x];if(x)r+=Math.abs(HB[j*9+x]-HB[j*9+x-1])}lv[j]=s>>2;ro[j]=r;if(lv[j]>LEVELS)LEVELS=lv[j];if(r>ROUGH)ROUGH=r}
+  const cw=(MW-ML-MR)/(LEVELS+1),rh=(MH-MT-MB)/(ROUGH+1);
+  for(let j=0;j<NB;j++){PX[j]=ML+(lv[j]+.08+.84*hash(j))*cw;PY[j]=MH-MB-(ro[j]+.05+.9*hash(j+NB))*rh}
+  paintBase()}
+function layer(){const c=document.createElement("canvas");fitCanvas(c,MW,MH);return c}
+function paintBase(){if(!PX)return;baseLayer=layer();litLayer=layer();const b=baseLayer.getContext("2d");
+  b.fillStyle=css("--cell");b.globalAlpha=NB>150000?.16:NB>30000?.3:.6;for(let j=0;j<NB;j++)b.fillRect(PX[j],PY[j],1,1);b.globalAlpha=1;
+  b.fillStyle=css("--muted");b.font='11px "IBM Plex Mono",monospace';b.textAlign="center";const cw=(MW-ML-MR)/(LEVELS+1);
+  for(let n=0;n<=LEVELS;n+=3)b.fillText(n,ML+(n+.5)*cw,MH-MB+13);b.fillText("pieces' worth of cells in the stack →",ML+(MW-ML-MR)/2,MH-4);
+  b.save();b.translate(10,MT+(MH-MT-MB)/2);b.rotate(-Math.PI/2);b.fillText("rougher surface →",0,0);b.restore();
+  const l=litLayer.getContext("2d");l.fillStyle=css("--seq-hi");for(let j=0;j<NB;j++)if(LIT[j])l.fillRect(PX[j]-1,PY[j]-1,2,2)}
+function light(j){if(j<0||LIT[j])return;LIT[j]=1;litCount++;const l=litLayer.getContext("2d");l.fillStyle=css("--seq-hi");l.fillRect(PX[j]-1,PY[j]-1,2,2)}
+function drawMap(now){if(!baseLayer)return;const m=fitCanvas(mapcv,MW,MH),S=game;m.clearRect(0,0,MW,MH);m.drawImage(baseLayer,0,0,MW,MH);m.drawImage(litLayer,0,0,MW,MH);
+  const T=S.trail;m.lineWidth=1.5;m.lineCap="round";
+  for(let i=1;i<T.length;i++){const a=T[i-1],b=T[i],jump=PX[b]<PX[a]-20;m.strokeStyle=css(jump?"--accent":"--seq-hi");m.globalAlpha=.12+.6*i/T.length;m.setLineDash(jump?[4,4]:[]);
+    m.beginPath();m.moveTo(PX[a],PY[a]);if(jump)m.quadraticCurveTo((PX[a]+PX[b])/2,Math.min(PY[a],PY[b])-40,PX[b],PY[b]);else m.lineTo(PX[b],PY[b]);m.stroke()}
+  m.setLineDash([]);m.globalAlpha=1;
+  if(S.options.length){const age=S.anim?0:Math.min(1,(now-S.optT)/600);m.fillStyle=css("--p1");m.strokeStyle=css("--p1");
+    for(const j of S.options){m.globalAlpha=.9*(1-age);m.beginPath();m.arc(PX[j],PY[j],4,0,7);m.fill();
+      if(T.length){const a=T[T.length-(S.anim?1:2)];if(a!==undefined&&a!==j){m.globalAlpha=.35*(1-age);m.beginPath();m.moveTo(PX[a],PY[a]);m.lineTo(PX[j],PY[j]);m.stroke()}}}
+    m.globalAlpha=1}
+  if(T.length){const j=T[T.length-1],pulse=S.anim?0:Math.max(0,1-(now-S.optT)/500);m.fillStyle=css("--accent");
+    m.globalAlpha=.25;m.beginPath();m.arc(PX[j],PY[j],9+10*pulse,0,7);m.fill();m.globalAlpha=1;m.beginPath();m.arc(PX[j],PY[j],4.5,0,7);m.fill()}}
+// ---------- sound: square-wave effects synthesised here, no music ----------
+let AC=null,soundOn=false,lastSfx=0;
+const N=n=>440*Math.pow(2,(n-69)/12);
+function tone(f,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function sfx(kind){if(!soundOn||!AC)return;const t=AC.currentTime;if(t-lastSfx<.07&&kind!=="clear")return;lastSfx=t;
+  if(kind==="lock"){tone(196,t,.05,"square",.06);tone(98,t+.03,.06,"square",.06)}
+  else if(kind==="clear"){[72,76,79,84,88].forEach((n,i)=>tone(N(n),t+i*.06,.12,"square",.07))}
+  else tone(660,t,.03,"square",.03)}
+$("sound").addEventListener("click",()=>{try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume();soundOn=!soundOn}catch(e){soundOn=false}
+  $("sound").textContent="Sound: "+(soundOn?"on":"off");$("sound").setAttribute("aria-pressed",soundOn)});
+// ---------- the game ----------
+const SPEEDS=[0.5,1,2,4,8,16,32,64,0];
+let game,auto=false,rafId=0,lastDeal=0;
+function newGame(){game={g:new Int32Array(10),color:Array.from({length:24},()=>new Int8Array(10)),hold:-1,R:127,pieces:0,tet:0,other:0,last:[],dead:false,
+  anim:null,flash:null,trail:[],options:[],optT:0,msg:"The first piece dealt goes into hold."};if(LIT){LIT.fill(0);litCount=0;paintBase()}}
+function settle(){const S=game;if(S.anim){commit(S.anim.m,performance.now(),true);S.anim=null}if(S.flash){collapse()}}
+function collapse(){const S=game;for(const y of S.flash.rows.slice().sort((a,b)=>b-a)){S.color.splice(y,1);S.color.push(new Int8Array(10))}S.flash=null}
+function commit(m,now,quiet){const S=game;
+  for(const [x,y] of m.cells)S.color[y][x]=m.place+1;
+  const rows=[];for(let y=0;y<24;y++)if(S.color[y].every(v=>v))rows.push(y);
+  S.g=m.g.slice();if(m.opening)clearLines(S.g);
+  S.last=rows.length?[]:m.cells;S.pieces++;if(rows.length===4)S.tet++;else if(rows.length)S.other++;
+  if(rows.length){S.flash={rows,until:now+(quiet?0:Math.min(220,S.stepMs*.5))};if(quiet)collapse()}
+  if(!quiet)sfx(rows.length===4?"clear":"lock");else if(rows.length===4&&AC&&AC.currentTime-lastSfx>.35)sfx("clear");
+  if(m.node>=0){light(m.node);S.trail.push(m.node);if(S.trail.length>36)S.trail.shift()}
+  S.optT=now}
+function deal(r,now,instant){const S=game;if(S.dead||!(S.R>>r&1))return;settle();
+  S.R=(S.R&~(1<<r))||127;
+  if(S.hold<0){S.hold=r;S.msg=`Dealt ${P[r]}. The bot holds it and waits for the next piece.`;return}
+  const m=botMove(S.g,S.hold,r,S.R,!instant);
+  if(!m){S.dead=true;S.msg="The bot has no move on its list. The certificate would be wrong.";return}
+  S.options=instant?[]:m.options;
+  if(!instant)S.msg=`Dealt ${P[r]}. The bot places ${P[m.place]}`+(m.place===r?"":" from hold")+` and holds ${P[m.keep]}.`+(m.n===4?" Four lines clear.":"")+(m.opening?" Opening move.":m.options.length>1?` ${m.options.length} safe options.`:" Only one safe option.");
+  S.hold=m.keep;
+  if(instant||!m.path)commit(m,now,instant);else S.anim={m,c:m.c,path:m.path,t0:now,dur:Math.max(60,S.stepMs*.7)}}
+function renderSide(){const S=game;
+  $("hold").innerHTML=S.hold<0?"nothing yet":pieceSvg(S.hold,13)+`<span>${P[S.hold]}</span>`;
+  const key=S.R+"|"+S.dead;if(renderSide.key!==key){renderSide.key=key;
+    $("deal").innerHTML=[0,1,2,3,4,5,6].map(p=>`<button type="button" data-p="${p}" ${S.dead||!(S.R>>p&1)?"disabled":""} aria-label="Deal ${P[p]}">${pieceSvg(p,8)}${P[p]}</button>`).join("");
+    const left=[0,1,2,3,4,5,6].filter(p=>S.R>>p&1).length;$("deallabel").textContent=`Deal a piece yourself (${left} left in this bag)`}
+  $("say").textContent=S.msg;$("say").className=S.dead?"err":"muted";
+  $("s-pieces").textContent=fmt(S.pieces);$("s-tet").textContent=fmt(S.tet);$("s-other").textContent=fmt(S.other);$("s-lit").textContent=fmt(litCount)}
+function randomPiece(){const o=[0,1,2,3,4,5,6].filter(p=>game.R>>p&1);return o[Math.floor(Math.random()*o.length)]}
+function frame(now){rafId=requestAnimationFrame(frame);const S=game,sp=SPEEDS[Number($("speed").value)];S.stepMs=sp?1000/sp:0;
+  if(S.anim&&now-S.anim.t0>=S.anim.dur){commit(S.anim.m,now,false);S.anim=null}
+  if(S.flash&&now>=S.flash.until)collapse();
+  if(auto&&W&&!S.dead){
+    if(!sp){const t1=performance.now();while(performance.now()-t1<10&&!S.dead)deal(randomPiece(),now,true);S.msg="Random bags, as fast as this browser allows."}
+    else if(sp>12){let n=Math.min(8,Math.floor((now-lastDeal)/S.stepMs));if(n>0){lastDeal=now;while(n-->0&&!S.dead)deal(randomPiece(),now,true);S.msg="Random bags."}}
+    else if(!S.anim&&!S.flash&&now-lastDeal>=S.stepMs){lastDeal=now;deal(randomPiece(),now,false)}}
+  draw(now);drawMap(now);renderSide()}
+function setAuto(v){auto=v;$("auto").textContent=v?"Pause":"Run random bags"}
+function speedLabel(){const sp=SPEEDS[Number($("speed").value)];$("speedlabel").textContent=sp?sp+" pieces a second":"as fast as possible"}
+$("deal").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!W)return;setAuto(false);deal(Number(b.dataset.p),performance.now(),false)});
+$("auto").addEventListener("click",()=>{if(W)setAuto(!auto)});
+$("speed").addEventListener("input",speedLabel);
+$("reset").addEventListener("click",()=>{newGame();renderSide.key=""});
+$("verify").addEventListener("click",async()=>{const btn=$("verify");btn.disabled=true;setAuto(false);$("vout").textContent="";$("vnote").textContent="Checking. This takes a few seconds.";
+  const r=await verifyAll(f=>{$("vbar").style.width=(100*f).toFixed(1)+"%"});
+  $("vnote").textContent="";$("vout").innerHTML=`region: ${fmt(r.checked)} situations checked against ${fmt(r.deals)} deals, ${fmt(r.bad)} failures, tallest stack ${r.maxh}\nopening: ${OPEN.length} positions and ${r.starts} starting deals checked, ${r.obad} failures\n`+
+    (r.good?`<span class="ok">Verified in ${r.secs.toFixed(1)} s: every line clear is four lines, for every 7-bag order.</span>`:`<span class="err">Failed.</span>`);
+  btn.disabled=false});
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>paintBase());
+new MutationObserver(()=>paintBase()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+newGame();speedLabel();rafId=requestAnimationFrame(frame);
+// the certificate is strategy.bin; hosts that only serve text files get the same bytes as base64 in strategy.b64.txt
+const fromB64=t=>{const b=atob(t.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+fetch("strategy.bin").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+ .catch(()=>fetch("strategy.b64.txt").then(r=>{if(!r.ok)throw new Error("could not load the certificate file");return r.text()}).then(fromB64))
+ .then(buf=>{
+  decode(buf);buildMap();let tall=0;for(let i=0;i<NB*9;i++)if(HB[i]>tall)tall=HB[i];
+  const tiles=[[fmt(NS),"situations on the list"],[fmt(NB),"distinct boards"],[(FILEBYTES/1048576).toFixed(2)+" MB","size of the whole certificate"],[OPEN.length+"","opening positions"],[tall+" rows","tallest stack, ever"],["0","line clears that are not four lines"]];
+  $("tiles").innerHTML=tiles.map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+  $("verify").disabled=false;setAuto(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}).catch(e=>{$("tiles").innerHTML=`<div class="tile"><b class="err">Not loaded</b><span>${e.message}</span></div>`});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+K=2 H=12 D=3 NO HOLD  surfaces=8510038  table=6.67 GB
+sweep 1: recomputed 8510038, changed 8510038  (2.6s)
+sweep 2: recomputed 8510038, changed 8331536  (4.8s)
+sweep 3: recomputed 8509884, changed 8494667  (6.9s)
+sweep 4: recomputed 8510024, changed 8508153  (9.2s)
+sweep 5: recomputed 8510000, changed 8508991  (11.4s)
+sweep 6: recomputed 8508859, changed 8506615  (13.4s)
+sweep 7: recomputed 8494017, changed 8482283  (15.4s)
+sweep 8: recomputed 8422598, changed 8365691  (17.3s)
+sweep 9: recomputed 8268234, changed 8093769  (19.1s)
+sweep 10: recomputed 8083555, changed 7776538  (20.8s)
+sweep 11: recomputed 7913414, changed 7613606  (22.6s)
+sweep 12: recomputed 7687186, changed 7446675  (24.2s)
+sweep 13: recomputed 7298634, changed 7048327  (25.8s)
+sweep 14: recomputed 6718581, changed 6371449  (27.2s)
+sweep 15: recomputed 6040403, changed 5561983  (28.5s)
+sweep 16: recomputed 5350039, changed 4854280  (29.7s)
+sweep 17: recomputed 4548010, changed 4222313  (30.7s)
+sweep 18: recomputed 3256762, changed 3103560  (31.6s)
+sweep 19: recomputed 1521945, changed 1461135  (32.0s)
+sweep 20: recomputed 341131, changed 329335  (32.3s)
+sweep 21: recomputed 30503, changed 30228  (32.5s)
+sweep 22: recomputed 399, changed 399  (32.7s)
+sweep 23: recomputed 0, changed 0  (32.9s)
+surfaces with any winning state: 0 / 8510038, winning bits 0
+START (empty board): 0 / 210 visible opening queues are winning without an opening book
+RESULT: no winning region in this model

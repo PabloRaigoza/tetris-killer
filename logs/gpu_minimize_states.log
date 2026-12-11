@@ -1,0 +1,68 @@
+[   0.0 min] start set                                boards   229366  states   2049026
+[   0.0 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[   0.5 min] round 10: batch 1 ok 0/0, single ok 25/1110 (+1085 essential), pool 2043951, situations alive 2048814
+[   1.1 min] round 20: batch 1 ok 0/0, single ok 20/1110 (+1090 essential), pool 2032642, situations alive 2048336
+[   1.7 min] round 30: batch 1 ok 0/0, single ok 25/1110 (+1085 essential), pool 2021269, situations alive 2047801
+[   2.3 min] round 40: batch 1 ok 0/0, single ok 31/1110 (+1079 essential), pool 2010006, situations alive 2047371
+[   2.9 min] round 50: batch 1 ok 0/0, single ok 23/1110 (+1087 essential), pool 1998727, situations alive 2046941
+[   3.4 min] round 60: batch 1 ok 0/0, single ok 20/1110 (+1090 essential), pool 1987413, situations alive 2046496
+[   4.0 min] round 70: batch 1 ok 0/0, single ok 30/1110 (+1080 essential), pool 1976156, situations alive 2046077
+[   4.3 min] closure of GPU base (157620 trials)      boards   229366  states   2039599
+[   4.3 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[   4.8 min] round 10: batch 1 ok 0/0, single ok 26/1110 (+1084 essential), pool 1962414, situations alive 2039409
+[   5.3 min] round 20: batch 1 ok 0/0, single ok 21/1110 (+1089 essential), pool 1951193, situations alive 2039064
+[   5.9 min] round 30: batch 1 ok 0/0, single ok 15/1110 (+1095 essential), pool 1939985, situations alive 2038778
+[   6.5 min] round 40: batch 1 ok 0/0, single ok 22/1110 (+1088 essential), pool 1928780, situations alive 2038462
+[   7.1 min] round 50: batch 1 ok 0/0, single ok 17/1110 (+1093 essential), pool 1917566, situations alive 2038155
+[   7.7 min] round 60: batch 1 ok 0/0, single ok 22/1110 (+1088 essential), pool 1906353, situations alive 2037821
+[   8.3 min] round 70: batch 1 ok 0/0, single ok 22/1110 (+1088 essential), pool 1895136, situations alive 2037489
+[   8.5 min] closure of GPU base (155400 trials)      boards   229366  states   2034864
+[   8.5 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[   9.0 min] round 10: batch 1 ok 0/0, single ok 17/1110 (+1093 essential), pool 1886331, situations alive 2034700
+[   9.6 min] round 20: batch 1 ok 0/0, single ok 24/1110 (+1086 essential), pool 1875137, situations alive 2034401
+[  10.2 min] round 30: batch 1 ok 0/0, single ok 18/1110 (+1092 essential), pool 1863937, situations alive 2034108
+[  10.8 min] round 40: batch 1 ok 0/0, single ok 17/1110 (+1093 essential), pool 1852743, situations alive 2033822
+[  11.4 min] round 50: batch 1 ok 0/0, single ok 29/1110 (+1081 essential), pool 1841567, situations alive 2033556
+[  12.0 min] round 60: batch 1 ok 0/0, single ok 15/1110 (+1095 essential), pool 1830358, situations alive 2033288
+[  12.7 min] closure of GPU base (152070 trials)      boards   229366  states   2030765
+[  12.8 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  13.3 min] round 10: batch 1 ok 0/0, single ok 20/1110 (+1090 essential), pool 1811837, situations alive 2030614
+[  13.9 min] round 20: batch 1 ok 0/0, single ok 18/1110 (+1092 essential), pool 1800649, situations alive 2030355
+[  14.5 min] round 30: batch 1 ok 0/0, single ok 16/1110 (+1094 essential), pool 1789485, situations alive 2030120
+[  15.1 min] round 40: batch 1 ok 0/0, single ok 25/1110 (+1085 essential), pool 1778290, situations alive 2029829
+[  15.7 min] round 50: batch 1 ok 0/0, single ok 22/1110 (+1088 essential), pool 1767117, situations alive 2029572
+[  16.2 min] round 60: batch 1 ok 0/0, single ok 23/1110 (+1087 essential), pool 1755921, situations alive 2029294
+[  16.8 min] round 70: batch 1 ok 0/0, single ok 23/1110 (+1087 essential), pool 1744736, situations alive 2029018
+[  17.1 min] closure of GPU base (155400 trials)      boards   229366  states   2027275
+[  17.1 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  17.6 min] round 10: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1736851, situations alive 2027172
+[  18.2 min] round 20: batch 1 ok 0/0, single ok 12/1110 (+1098 essential), pool 1725686, situations alive 2026934
+[  18.8 min] round 30: batch 1 ok 0/0, single ok 19/1110 (+1091 essential), pool 1714508, situations alive 2026667
+[  19.5 min] round 40: batch 1 ok 0/0, single ok 14/1110 (+1096 essential), pool 1703361, situations alive 2026466
+[  20.2 min] round 50: batch 1 ok 0/0, single ok 21/1110 (+1089 essential), pool 1692188, situations alive 2026227
+[  20.9 min] round 60: batch 1 ok 0/0, single ok 12/1110 (+1098 essential), pool 1681020, situations alive 2026003
+[  21.7 min] closure of GPU base (140970 trials)      boards   229366  states   2024478
+[  21.7 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  22.2 min] round 10: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1668983, situations alive 2024384
+[  22.9 min] round 20: batch 1 ok 0/0, single ok 18/1110 (+1092 essential), pool 1657814, situations alive 2024160
+[  23.6 min] round 30: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1646665, situations alive 2023973
+[  24.3 min] round 40: batch 1 ok 0/0, single ok 18/1110 (+1092 essential), pool 1635518, situations alive 2023767
+[  24.9 min] round 50: batch 1 ok 0/0, single ok 10/1110 (+1100 essential), pool 1624365, situations alive 2023591
+[  25.6 min] round 60: batch 1 ok 0/0, single ok 19/1110 (+1091 essential), pool 1613224, situations alive 2023420
+[  26.0 min] closure of GPU base (136530 trials)      boards   229366  states   2022756
+[  26.0 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  26.5 min] round 10: batch 1 ok 0/0, single ok 20/1110 (+1090 essential), pool 1603123, situations alive 2022625
+[  27.1 min] round 20: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1591970, situations alive 2022448
+[  27.7 min] round 30: batch 1 ok 0/0, single ok 16/1110 (+1094 essential), pool 1580827, situations alive 2022249
+[  28.3 min] round 40: batch 1 ok 0/0, single ok 11/1110 (+1099 essential), pool 1569680, situations alive 2022064
+[  28.9 min] round 50: batch 1 ok 0/0, single ok 10/1110 (+1100 essential), pool 1558546, situations alive 2021892
+[  29.5 min] round 60: batch 1 ok 0/0, single ok 12/1110 (+1098 essential), pool 1547404, situations alive 2021721
+[  30.0 min] round 70: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1536254, situations alive 2021523
+[  30.2 min] closure of GPU base (155400 trials)      boards   229366  states   2020645
+[  30.3 min] instance: 229366 boards, 1416284 edges, 1110 replicas, self-test ok
+[  30.4 min] round 5: batch 4 ok 0/832, single ok 0/278 (+278 essential), pool 1533143, situations alive 2020621
+[  30.7 min] round 10: batch 1 ok 0/0, single ok 15/1110 (+1095 essential), pool 1529239, situations alive 2020531
+[  31.3 min] round 20: batch 1 ok 0/0, single ok 12/1110 (+1098 essential), pool 1518096, situations alive 2020348
+[  31.9 min] round 30: batch 1 ok 0/0, single ok 12/1110 (+1098 essential), pool 1506950, situations alive 2020170
+[  32.8 min] round 40: batch 1 ok 0/0, single ok 5/1110 (+1105 essential), pool 1495807, situations alive 2020004
+[  33.8 min] round 50: batch 1 ok 0/0, single ok 13/1110 (+1097 essential), pool 1484658, situations alive 2019827
