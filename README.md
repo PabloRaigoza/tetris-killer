@@ -18,6 +18,21 @@ certificate that anyone can check in about a second.
 bot playing a live game with falling pieces, lights up the boards of the certificate as the bot
 visits them, lets you deal the pieces yourself, and re-checks the whole proof in your browser.
 
+## The winning region in 3D
+
+[![The winning region as a tower of 22 floors](docs/graph.png)](docs/graph.html)
+
+`docs/graph.html` is an interactive version (drag to rotate, point at a dot to see its board).
+Every dot is one board of the certificate. The layout:
+
+- **Up** is the number of pieces on the board. Placing a piece climbs one floor; a Tetris drops
+  nine floors. The region spans 22 floors.
+- **Across a floor** is the shape of the stack: one direction is tilt (left side taller or right
+  side taller), the other is bowl or dome (edges taller or middle taller). Flat stacks sit in
+  the middle.
+- **Brightness** is how many situations (hold piece, bag contents) the certificate stores on
+  that board.
+
 ## The current certificate
 
 `cert/strategy.toc2` (the same bytes are in `docs/strategy.bin`):
@@ -128,7 +143,7 @@ no hold with 0 or 1 preview (cap 12) does not. A failure rules out only that res
 
 ```
 cert/       strategy.toc2 (the certificate), opening.txt (its opening, as text)
-docs/       the web page and a copy of the certificate (GitHub Pages root)
+docs/       the web page, the 3D graph page and a copy of the certificate (GitHub Pages root)
 src/        solver, shrink, minimize, gpu_minimize, encode, the two checkers, opening search (Python)
 src/legacy/ tools for the first, 990 MB certificate format
 tests/      mutation test
